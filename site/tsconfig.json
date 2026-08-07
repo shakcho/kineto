@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUncheckedIndexedAccess": true,
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      // Resolution order matters: try the library source (repo root ../src) FIRST, then
+      // site-local ./src. The two trees are disjoint (library = components/{ui,blocks,dashboard,
+      // pages} + lib/{cn,motion-presets,use-reduced-motion} + styles/facet.css; site = app,
+      // components/site, lib/{registry,get-source,highlight}, styles/globals.css), so every
+      // `@/...` import resolves to exactly one file with no rewriting.
+      "@/*": ["../src/*", "./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "../src/**/*.ts",
+    "../src/**/*.tsx"
+  ],
+  "exclude": ["node_modules", "../dist"]
+}

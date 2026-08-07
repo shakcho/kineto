@@ -1,0 +1,30 @@
+{
+  "name": "facet-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Documentation site for the facet component library.",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "facet": "workspace:*",
+    "motion": "^11.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^20.16.11",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.0",
+    "next": "^14.2.15",
+    "postcss": "^8.4.47",
+    "shiki": "^1.24.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.6.3"
+  }
+}

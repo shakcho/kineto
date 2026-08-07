@@ -1,0 +1,27 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    /* The library build is bundled by tsup; tsc here is only for the type-check pass run before
+       publish. We override `jsx` to `react-jsx` because the npm package isn't part of a Next.js
+       compilation pipeline — consumers' own bundlers handle JSX themselves. */
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "incremental": false,
+    "plugins": []
+  },
+  "include": [
+    "src/index.ts",
+    "src/components/ui/**/*.ts",
+    "src/components/ui/**/*.tsx",
+    "src/components/application/**/*.ts",
+    "src/components/application/**/*.tsx",
+    "src/components/charts/**/*.ts",
+    "src/components/charts/**/*.tsx",
+    "src/lib/cn.ts",
+    "src/lib/gap.ts",
+    "src/lib/format-time.ts",
+    "src/lib/motion-presets.ts",
+    "src/lib/use-reduced-motion.ts"
+  ],
+  "exclude": ["node_modules", "dist", ".next", "src/app", "src/components/site"]
+}

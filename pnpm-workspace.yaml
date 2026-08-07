@@ -1,0 +1,8 @@
+# facet is a single repo with two deliverables:
+#   - the library  → published from the repo root (./package.json, built by tsup into ./dist)
+#   - the docs site → the `site/` member below (Next.js app that imports the library *source*
+#                     across the folder boundary via the `@/* -> ["../src/*","./src/*"]` alias)
+# Keeping `site` a workspace member means one hoisted install (see .npmrc node-linker=hoisted),
+# so the library's deps resolve from `site/` without duplicating the dependency list.
+packages:
+  - "site"
