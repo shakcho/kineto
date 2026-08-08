@@ -37,6 +37,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { FeaturedIcon } from "@/components/ui/featured-icon";
+import { GradientBorder } from "@/components/ui/gradient-border";
+import { GradientText } from "@/components/ui/gradient-text";
 
 export type Control =
   | { kind: "select"; options: string[] }
@@ -280,6 +282,26 @@ export const playgroundConfigs: Record<string, PlaygroundConfig> = {
   "featured-icon": {
     component: FeaturedIcon,
     defaultProps: { icon: Sparkles },
+  },
+  "gradient-text": {
+    component: GradientText,
+    defaultProps: {
+      children: "Unmistakable",
+      className: "font-display text-4xl font-semibold tracking-tight",
+    },
+    controls: [{ prop: "children", label: "text", control: { kind: "text" } }],
+  },
+  "gradient-border": {
+    component: GradientBorder,
+    defaultProps: {
+      className: "rounded-xl",
+      children: (
+        <div className="rounded-xl bg-card px-6 py-5 text-sm text-muted-foreground">
+          Any content, ringed.
+        </div>
+      ),
+    },
+    controls: [{ prop: "width", control: { kind: "number", min: 1, max: 6, step: 1 } }],
   },
 };
 

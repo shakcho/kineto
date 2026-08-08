@@ -34,6 +34,7 @@ import {
   Plus,
   Settings,
   ShieldCheck,
+  Sparkles,
   Spline,
   TrendingUp,
   Users,
@@ -104,6 +105,8 @@ import { Slider } from "@/components/ui/slider";
 import { Tag } from "@/components/ui/tag";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { FeaturedIcon } from "@/components/ui/featured-icon";
+import { GradientBorder } from "@/components/ui/gradient-border";
+import { GradientText } from "@/components/ui/gradient-text";
 import { Alert } from "@/components/ui/alert";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Pagination } from "@/components/ui/pagination";
@@ -230,6 +233,7 @@ export function ButtonDemo() {
       <Button variant="outline">Outline</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="destructive">Delete</Button>
+      <Button variant="gradient">Gradient</Button>
       <Button variant="link">Link</Button>
     </div>
   );
@@ -640,6 +644,7 @@ export function BadgeDemo() {
       <Badge variant="destructive" dot>
         Failed
       </Badge>
+      <Badge variant="gradient">Gradient</Badge>
     </div>
   );
 }
@@ -1025,9 +1030,53 @@ export function FeaturedIconDemo() {
       <FeaturedIcon icon={ShieldCheck} variant="success" shape="circle" />
       <FeaturedIcon icon={Palette} variant="gray" size="lg" />
       <FeaturedIcon icon={Gem} variant="outline" shape="circle" />
+      <FeaturedIcon icon={Sparkles} variant="gradient" size="lg" shape="circle" />
     </div>
   );
 }
+
+export function GradientTextDemo() {
+  return (
+    <div className="flex flex-col items-center gap-4 text-center">
+      <h3 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+        Ship something{" "}
+        <GradientText animated>unmistakable</GradientText>
+      </h3>
+      <p className="max-w-sm text-sm text-muted-foreground">
+        The ramp is the theme&apos;s own — recolor <code className="font-mono">--gradient-from</code>{" "}
+        and every gradient in the system follows.
+      </p>
+      <GradientText className="font-mono text-xs uppercase tracking-[0.18em]">
+        Static by default
+      </GradientText>
+    </div>
+  );
+}
+
+export function GradientBorderDemo() {
+  return (
+    <div className="grid w-full max-w-lg gap-4 sm:grid-cols-2">
+      <GradientBorder animated className="rounded-xl">
+        <Card className="border-transparent bg-card/80 shadow-none">
+          <CardHeader>
+            <CardTitle className="text-base">Animated</CardTitle>
+            <CardDescription>A sweep travels the hairline.</CardDescription>
+          </CardHeader>
+        </Card>
+      </GradientBorder>
+
+      <GradientBorder tone="neutral" width={1} className="rounded-xl">
+        <Card className="border-transparent bg-card/80 shadow-none">
+          <CardHeader>
+            <CardTitle className="text-base">Neutral</CardTitle>
+            <CardDescription>A hairline that fades as it falls.</CardDescription>
+          </CardHeader>
+        </Card>
+      </GradientBorder>
+    </div>
+  );
+}
+
 
 /* ---- Application --------------------------------------------------------------------------- */
 

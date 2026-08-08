@@ -38,7 +38,7 @@ export const registry: RegistryEntry[] = [
     motionNote: "interaction.tap (press) on spring.snappy; color hover only — no position shift",
     demo: demos.ButtonDemo,
     props: [
-      { name: "variant", type: '"default" | "secondary" | "outline" | "ghost" | "destructive" | "link"', default: '"default"', description: "Visual style." },
+      { name: "variant", type: '"default" | "brand" | "gradient" | "secondary" | "outline" | "ghost" | "destructive" | "link"', default: '"default"', description: "Visual style." },
       { name: "size", type: '"sm" | "default" | "lg" | "pill" | "icon"', default: '"default"', description: "Control sizing." },
       { name: "asChild", type: "boolean", default: "false", description: "Render as the child element (motion presets omitted)." },
     ],
@@ -52,7 +52,7 @@ export const registry: RegistryEntry[] = [
     motionNote: "none — intentionally static",
     demo: demos.BadgeDemo,
     props: [
-      { name: "variant", type: '"default" | "secondary" | "outline" | "success" | "warning" | "destructive" | "solid"', default: '"default"', description: "Visual style." },
+      { name: "variant", type: '"default" | "brand" | "gradient" | "secondary" | "outline" | "success" | "warning" | "destructive" | "solid"', default: '"default"', description: "Visual style." },
       { name: "dot", type: "boolean", default: "false", description: "Show a leading status dot." },
     ],
   },
@@ -670,8 +670,36 @@ export const registry: RegistryEntry[] = [
     demo: demos.FeaturedIconDemo,
     props: [
       { name: "icon", type: "LucideIcon", description: "The icon to render." },
-      { name: "variant", type: '"brand" | "gray" | "success" | "warning" | "destructive" | "outline"', default: '"brand"', description: "Color." },
+      { name: "variant", type: '"brand" | "gradient" | "gray" | "success" | "warning" | "destructive" | "outline"', default: '"brand"', description: "Color." },
       { name: "size / shape", type: '"sm|md|lg" / "square|circle"', description: "Sizing and shape." },
+    ],
+  },
+  {
+    slug: "gradient-text",
+    title: "Gradient Text",
+    category: "Primitives",
+    description: "Display type filled with the theme's gradient ramp, optionally panning on a loop.",
+    sourcePath: "src/components/ui/gradient-text.tsx",
+    motionNote: "background-position pans one full period of a seamless ramp; static under reduced motion",
+    demo: demos.GradientTextDemo,
+    props: [
+      { name: "animated", type: "boolean", default: "false", description: "Pan the ramp across the glyphs on a loop." },
+      { name: "duration", type: "number", default: "6", description: "Seconds for one full pass." },
+    ],
+  },
+  {
+    slug: "gradient-border",
+    title: "Gradient Border",
+    category: "Primitives",
+    description: "A masked gradient hairline around any content, with an optional rotating sweep.",
+    sourcePath: "src/components/ui/gradient-border.tsx",
+    motionNote: "conic sweep rotates on a linear loop; falls back to a static ring under reduced motion",
+    demo: demos.GradientBorderDemo,
+    props: [
+      { name: "tone", type: '"brand" | "neutral"', default: '"brand"', description: "Accent ramp or the fading neutral hairline." },
+      { name: "width", type: "number", default: "1", description: "Ring thickness in px." },
+      { name: "animated", type: "boolean", default: "false", description: "Rotate a sweep around the ring." },
+      { name: "duration", type: "number", default: "6", description: "Seconds per revolution." },
     ],
   },
   {

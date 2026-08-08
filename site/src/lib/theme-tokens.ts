@@ -69,6 +69,14 @@ export const TOKEN_GROUPS: TokenGroup[] = [
     ],
   },
   {
+    id: "gradient",
+    label: "Gradient",
+    tokens: [
+      { name: "--gradient-from", label: "Gradient start" },
+      { name: "--gradient-to", label: "Gradient end" },
+    ],
+  },
+  {
     id: "data",
     label: "Data",
     tokens: [

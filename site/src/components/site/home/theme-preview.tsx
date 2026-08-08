@@ -68,6 +68,24 @@ export const ThemePreview = React.memo(function ThemePreview({
       </div>
 
       <div>
+        <p className="mb-2 text-xs font-medium text-muted-foreground">Gradients</p>
+        <div className="grid grid-cols-3 gap-1.5">
+          <span
+            className="h-8 rounded-sm border border-foreground/10 bg-gradient-brand"
+            aria-label="Brand gradient"
+          />
+          <span
+            className="h-8 rounded-sm border border-foreground/10 bg-gradient-brand-soft"
+            aria-label="Soft brand gradient"
+          />
+          <span
+            className="h-8 rounded-sm border border-foreground/10 bg-gradient-mesh"
+            aria-label="Mesh gradient"
+          />
+        </div>
+      </div>
+
+      <div>
         <p className="mb-2 text-xs font-medium text-muted-foreground">Chart palette</p>
         <div className="grid grid-cols-5 gap-1.5">
           {[1, 2, 3, 4, 5].map((token) => (

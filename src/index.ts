@@ -73,6 +73,8 @@ export * from "./components/ui/featured-icon";
 export * from "./components/ui/file-uploader";
 export * from "./components/ui/flex";
 export * from "./components/ui/form";
+export * from "./components/ui/gradient-border";
+export * from "./components/ui/gradient-text";
 export * from "./components/ui/grid";
 export * from "./components/ui/hover-card";
 export * from "./components/ui/inline-edit";

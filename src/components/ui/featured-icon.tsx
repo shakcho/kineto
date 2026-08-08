@@ -19,6 +19,7 @@ const featuredIconVariants = cva(
       },
       variant: {
         brand: "bg-brand/10 text-brand",
+        gradient: "bg-gradient-brand text-brand-foreground shadow-soft",
         gray: "bg-muted text-muted-foreground",
         success: "bg-success/12 text-success",
         warning: "bg-warning/15 text-warning",

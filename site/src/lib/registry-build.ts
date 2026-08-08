@@ -245,7 +245,9 @@ function cssVarsFromBlock(css: string, selector: string): Record<string, string>
   const vars: Record<string, string> = {};
   const re = /--([a-z0-9-]+)\s*:\s*([^;]+);/gi;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(body))) vars[m[1]!] = m[2]!.trim();
+  // Collapse whitespace: the gradient tokens are authored across several lines for readability,
+  // and shadcn writes these values back out verbatim.
+  while ((m = re.exec(body))) vars[m[1]!] = m[2]!.trim().replace(/\s+/g, " ");
   return vars;
 }
 

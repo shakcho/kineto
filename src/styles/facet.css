@@ -67,6 +67,26 @@
 
   --shadow-color: 24 30% 18%;
   --radius: 0.85rem;
+
+  /* -----------------------------------------------------------------------------------------
+   * Gradients
+   *
+   * Two stops and one angle compose every gradient in the system. The stops are deliberately
+   * left UNDECLARED here: the gradient utilities read them as `var(--gradient-from, var(--brand))`,
+   * so an unset stop falls back to the accent pair the palette already declares (`--brand` →
+   * `--chart-3`, its lighter sibling in every preset) — and it does so at the point of use.
+   *
+   * That distinction matters. A custom property is substituted where it is *declared*, so
+   * `--gradient-from: var(--brand)` written here would freeze at the light `--brand` and keep
+   * serving it to a nested `.dark` section or any subtree that re-colors the accent. Resolving
+   * through the fallback instead means every gradient re-derives wherever it is painted.
+   *
+   * To pin a ramp that is not the accent pair, declare the stops as bare `H S% L%` triples —
+   * on `:root`, on `.dark`, or on any subtree:
+   *
+   *   :root { --gradient-from: 265 85% 58%; --gradient-to: 190 90% 55%; }
+   * --------------------------------------------------------------------------------------- */
+  --gradient-angle: 135deg;
 }
 
 .dark {
@@ -114,6 +134,10 @@
   --chart-5: 28 10% 32%;
 
   --shadow-color: 0 0% 0%;
+
+  /* No gradient stops here on purpose: unset, they fall back to the `--brand` / `--chart-3`
+     declared just above, so dark re-derives its own ramp. Pin a stop here only to art-direct
+     dark differently from light. */
 }
 
 @theme inline {
@@ -160,6 +184,11 @@
   --color-chart-4: hsl(var(--chart-4));
   --color-chart-5: hsl(var(--chart-5));
 
+  /* Gradient stops as real colors, so Tailwind's own gradient utilities can build ad-hoc
+     directions off the themed ramp: `bg-linear-to-r from-gradient-from to-gradient-to`. */
+  --color-gradient-from: hsl(var(--gradient-from, var(--brand)));
+  --color-gradient-to: hsl(var(--gradient-to, var(--chart-3)));
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -200,6 +229,100 @@
     linear-gradient(to right, hsl(var(--border) / 0.7) 1px, transparent 1px),
     linear-gradient(to bottom, hsl(var(--border) / 0.7) 1px, transparent 1px);
   background-size: 56px 56px;
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Gradient utilities
+ *
+ * Every gradient the system ships, one utility each. They only set `background-image`, so they
+ * stack with the ordinary color utilities (`text-*`, `border-*`) and with Tailwind's own gradient
+ * utilities — reach for `bg-linear-to-r from-gradient-from to-gradient-to` when you want a one-off
+ * direction, and for these when you want the design system's answer.
+ *
+ * Each one spells its stops out rather than reading a composed `--gradient-brand` token, so the
+ * ramp resolves against the tokens in scope where the class is applied (see the note on `:root`).
+ * ----------------------------------------------------------------------------------------------- */
+
+/* The accent ramp at full strength. Pair with `text-brand-foreground`. */
+@utility bg-gradient-brand {
+  background-image: linear-gradient(
+    var(--gradient-angle),
+    hsl(var(--gradient-from, var(--brand))),
+    hsl(var(--gradient-to, var(--chart-3)))
+  );
+}
+
+/* The same ramp at wash strength — keeps `text-foreground` / `text-brand` legible on top. */
+@utility bg-gradient-brand-soft {
+  background-image: linear-gradient(
+    var(--gradient-angle),
+    hsl(var(--gradient-from, var(--brand)) / 0.16),
+    hsl(var(--gradient-to, var(--chart-3)) / 0.07)
+  );
+}
+
+/* Seamless ramp at double width: ends where it starts, so panning `background-position` by one
+   full period loops without a visible snap. Used by `GradientText`. */
+@utility bg-gradient-brand-loop {
+  background-image: linear-gradient(
+    90deg,
+    hsl(var(--gradient-from, var(--brand))),
+    hsl(var(--gradient-to, var(--chart-3))),
+    hsl(var(--gradient-from, var(--brand)))
+  );
+  background-size: 200% 100%;
+}
+
+/* Neutral top-lit sheen for raised surfaces; layers over any `bg-*` color. */
+@utility bg-gradient-surface {
+  background-image: linear-gradient(
+    180deg,
+    hsl(var(--foreground) / 0.05),
+    hsl(var(--foreground) / 0.015) 60%,
+    transparent
+  );
+}
+
+/* A hairline that fades along its run — what a flat `border-color` can't do. Used by
+   `GradientBorder` in its neutral tone. */
+@utility bg-gradient-hairline {
+  background-image: linear-gradient(
+    180deg,
+    hsl(var(--foreground) / 0.18),
+    hsl(var(--foreground) / 0.06) 35%,
+    hsl(var(--foreground) / 0.02)
+  );
+}
+
+/* Atmospheric multi-blob backdrop for heroes and empty states — soft enough to sit behind text. */
+@utility bg-gradient-mesh {
+  background-image:
+    radial-gradient(60% 60% at 15% 20%, hsl(var(--gradient-from, var(--brand)) / 0.26), transparent 70%),
+    radial-gradient(50% 55% at 85% 12%, hsl(var(--gradient-to, var(--chart-3)) / 0.2), transparent 70%),
+    radial-gradient(70% 60% at 50% 100%, hsl(var(--chart-2) / 0.16), transparent 72%);
+}
+
+/* Surface → transparent, for scroll edges and faded cut-offs. */
+@utility bg-gradient-fade {
+  background-image: linear-gradient(
+    180deg,
+    hsl(var(--background)),
+    hsl(var(--background) / 0)
+  );
+}
+
+/* Gradient-filled text. `GradientText` is the animated version of this. */
+@utility text-gradient-brand {
+  background-image: linear-gradient(
+    var(--gradient-angle),
+    hsl(var(--gradient-from, var(--brand))),
+    hsl(var(--gradient-to, var(--chart-3)))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Descenders get clipped by the tight text box without a little breathing room. */
+  padding-block: 0.05em;
 }
 
 /* Fine film grain — adds analog texture so backgrounds don't read as flat/synthetic. */

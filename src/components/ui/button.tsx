@@ -15,6 +15,10 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground shadow-soft hover:bg-primary/90",
         brand: "bg-brand text-brand-foreground shadow-soft hover:bg-brand/90",
+        /* A gradient can't be dimmed with an alpha modifier the way `bg-brand/90` is, so the
+           hover state lifts the whole ramp with a filter instead. */
+        gradient:
+          "bg-gradient-brand text-brand-foreground shadow-soft transition-[filter,box-shadow] hover:brightness-110 hover:shadow-lift",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         outline:
           "border border-input bg-card hover:bg-accent hover:text-accent-foreground",

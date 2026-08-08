@@ -47,8 +47,10 @@ npx shadcn@latest add https://<your-site>/r/button.json
 ```
 
 `registryDependencies` resolve automatically (e.g. `date-picker` pulls in `button`, `calendar`,
-and `popover`). Browse the index at `https://<your-site>/r/registry.json`. For the full
-atmospheric layer (`bg-dots`/`bg-grid`/`bg-grain`, font mappings) also `@import "facet/styles.css"`.
+and `popover`). Browse the index at `https://<your-site>/r/registry.json`. The theme item carries
+the color tokens; the utility layer it doesn't cover — `bg-dots`/`bg-grid`/`bg-grain`, the
+`bg-gradient-*` set, `shadow-soft`/`shadow-lift`, font mappings — comes from
+`@import "facet/styles.css"`. `GradientText` and `GradientBorder` need that import specifically.
 
 ### 2. npm package (install the built library)
 
@@ -105,9 +107,55 @@ the `.dark` class.
 
 The identity keeps **ink** (near-black / near-white) as the primary for buttons and controls,
 and reserves a single **orange `--brand`** accent for emphasis, focus rings, and data. Beyond
-the shadcn base tokens it adds **status** colors (`--success`, `--warning`) and a 5-stop
+the shadcn base tokens it adds **status** colors (`--success`, `--warning`), a 5-stop
 **chart palette** (`--chart-1` … `--chart-5` — orange + warm greys) so data-display
-components stay on-theme in both modes. Use the `brand` Button/Badge variants for orange CTAs.
+components stay on-theme in both modes, and a **gradient** layer (see below). Use the `brand`
+Button/Badge variants for orange CTAs.
+
+### Gradients
+
+Gradients are part of the token system, not one-off `linear-gradient(...)` calls sprinkled through
+components. **Two stops and one angle** compose every gradient the library ships:
+
+| Token | Default | Notes |
+| --- | --- | --- |
+| `--gradient-from` | *unset* → `--brand` | Bare `H S% L%` triple, like every other color token. |
+| `--gradient-to` | *unset* → `--chart-3` | The accent's lighter sibling in every preset. |
+| `--gradient-angle` | `135deg` | Applies to the linear ramps. |
+
+Leaving the stops unset is the intended default: the utilities read them as
+`var(--gradient-from, var(--brand))`, so **the ramp follows whatever accent is in scope** — light,
+dark, a preset, or a subtree that re-colors `--brand`. That fallback is deliberate. Declaring
+`--gradient-from: var(--brand)` on `:root` would substitute *there* and keep serving the light
+accent to a nested `.dark` section. Pin the stops only when the ramp shouldn't track the accent:
+
+```css
+:root {
+  --gradient-from: 265 85% 58%;   /* violet → cyan, regardless of --brand */
+  --gradient-to: 190 90% 55%;
+  --gradient-angle: 100deg;
+}
+```
+
+The utilities (all set `background-image` only, so they stack with `text-*` / `border-*`):
+
+| Utility | Use |
+| --- | --- |
+| `bg-gradient-brand` | The accent ramp at full strength. Pair with `text-brand-foreground`. |
+| `bg-gradient-brand-soft` | Same ramp at wash strength, under readable foreground text. |
+| `bg-gradient-brand-loop` | Seamless double-width ramp for panning animations. |
+| `bg-gradient-surface` | Neutral top-lit sheen for raised surfaces. |
+| `bg-gradient-hairline` | A 1px border that fades along its run. |
+| `bg-gradient-mesh` | Atmospheric multi-blob backdrop for heroes and empty states. |
+| `bg-gradient-fade` | Surface → transparent, for scroll edges. |
+| `text-gradient-brand` | Gradient-filled text (static). |
+
+For one-off directions the stops are also exposed as real colors, so Tailwind's own gradient
+utilities work off the themed ramp: `bg-linear-to-r from-gradient-from to-gradient-to`.
+
+Two components add motion on top of the same tokens — `GradientText` (pans the ramp across the
+glyphs) and `GradientBorder` (a masked gradient hairline with an optional rotating sweep) — and
+`Button`, `Badge`, and `FeaturedIcon` each gained a `gradient` variant.
 
 In Tailwind v4 the old `tailwind.config.ts` is replaced by a CSS-first `@theme` block that
 maps those tokens to utilities (`bg-background`, `text-primary`, `rounded-lg`,

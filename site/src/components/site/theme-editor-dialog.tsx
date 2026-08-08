@@ -34,6 +34,15 @@ type Overrides = Record<string, string>;
 type Mode = "light" | "dark";
 
 const RADIUS_VAR = "--radius";
+/**
+ * Tokens facet ships UNSET, resolved through a `var(--x, var(--fallback))` fallback at the point
+ * of use (see the gradient note in `facet.css`). Reading them off the page gives an empty string,
+ * so the editor shows — and previews — the token they fall back to until someone pins them.
+ */
+const DERIVED_TOKENS: Record<string, string> = {
+  "--gradient-from": "--brand",
+  "--gradient-to": "--chart-3",
+};
 const EDITABLE_VARIABLE_COUNT = ALL_COLOR_TOKENS.length + 4;
 const DEFAULT_FONTS = {
   display: "fraunces",
@@ -115,7 +124,12 @@ export function ThemeEditorDialog() {
     })).filter((group) => group.tokens.length > 0);
   }, [tokenQuery]);
 
-  const valueOf = (name: string) => draft[name] ?? base[name] ?? "";
+  const valueOf = (name: string): string => {
+    const own = draft[name] ?? base[name];
+    if (own) return own;
+    const fallback = DERIVED_TOKENS[name];
+    return fallback ? (draft[fallback] ?? base[fallback] ?? "") : "";
+  };
 
   const setVar = (name: string, value: string) => {
     setDraft((current) => ({ ...current, [name]: value }));
@@ -236,10 +250,19 @@ export function ThemeEditorDialog() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base, draft]);
 
-  const previewStyle = React.useMemo(
-    () => ({ ...base, ...draft }) as React.CSSProperties,
-    [base, draft]
-  );
+  const previewStyle = React.useMemo(() => {
+    const next: Overrides = { ...base, ...draft };
+    // The preview is a subtree, not the page, so it carries every token as an inline override.
+    // An unpinned gradient stop has no value to copy — point it at whatever its fallback token is
+    // *in this draft*, or the ramp would keep painting the accent the theme just replaced.
+    for (const [name, fallback] of Object.entries(DERIVED_TOKENS)) {
+      if (name in draft) continue;
+      const value = draft[fallback] ?? base[fallback];
+      if (value) next[name] = value;
+      else delete next[name];
+    }
+    return next as React.CSSProperties;
+  }, [base, draft]);
 
   const cssExport = React.useMemo(() => {
     if (!dirtyCount) return ":root {\n  /* no token overrides */\n}";
