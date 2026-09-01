@@ -65,7 +65,7 @@
     "dev": "pnpm --filter kineto-site dev",
     "site:build": "pnpm --filter kineto-site build",
     "typecheck:lib": "tsc -p tsconfig.lib.json",
-    "build:lib": "pnpm typecheck:lib && tsup",
+    "build:lib": "pnpm typecheck:lib && tsup && node scripts/finalize-dist.mjs",
     "prepublishOnly": "pnpm build:lib",
     "pack:dry": "pnpm build:lib && pnpm pack --dry-run"
   },

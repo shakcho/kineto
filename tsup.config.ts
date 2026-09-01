@@ -1,4 +1,4 @@
-import { cp, readdir } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import { basename, extname, join } from "node:path";
 import { defineConfig, type Options } from "tsup";
 
@@ -6,22 +6,20 @@ import { defineConfig, type Options } from "tsup";
  * kineto — library build
  *
  * Strategy:
- *  - ONE entry per component file plus a root `src/index.ts` barrel. Per-component entries are
- *    declared as an OBJECT map (slug → source), not a glob array. This is critical:
- *    tsup switches to a Rollup-coordinated pipeline whenever it sees an array of entries, and
- *    Rollup strips top-level `"use client"` directives ("Module level directives cause errors
- *    when bundled" warning). Object-form keeps each entry on the pure-esbuild path, where the
- *    `banner.js` below survives intact. We re-discover the file list on every build via fs.
+ *  - ONE entry per component file. Per-component entries are declared as an OBJECT map
+ *    (slug → source), not a glob array. This is critical: tsup switches to a Rollup-coordinated
+ *    pipeline whenever it sees an array of entries, and Rollup strips top-level `"use client"`
+ *    directives ("Module level directives cause errors when bundled" warning). Object-form keeps
+ *    each entry on the pure-esbuild path, where each file's own directive survives intact. We
+ *    re-discover the file list on every build via fs.
+ *  - The root barrel (`import { Button } from "kineto"`) is NOT bundled. It is GENERATED as a
+ *    re-export file over those per-component outputs by `scripts/finalize-dist.mjs`, which also
+ *    copies the stylesheets. See that file for why bundling the barrel broke tree shaking.
  *  - ESM only. Modern bundlers and Next 13+ have moved to ESM; shipping CJS doubles build time
  *    and adds a "dual package hazard" footgun (two copies of module state if both formats load).
  *    Drop a `cjs` format here only if a consumer specifically asks.
  *  - All peers (React/Motion/Radix/Recharts/cmdk/embla/lucide/…) are EXTERNAL. The library ships
  *    ~zero bundled vendor code; consumers dedupe through their own node_modules.
- *  - After bundling, copy the two publishable stylesheets to the PACKAGE ROOT (not `dist/`), so
- *    they sit at a stable, short path for consumers: `kineto/theme.css` and `kineto/base.css`.
- *    Root placement matters because the documented setup reaches them by relative path
- *    (`../node_modules/kineto/theme.css`) alongside the `@source` line, and a `dist/` segment in
- *    the middle of that is noise the consumer has to get right.
  * ----------------------------------------------------------------------------------------------- */
 
 async function entriesFromDir(dir: string, ext = ".tsx"): Promise<Record<string, string>> {
@@ -93,45 +91,15 @@ const COMMON: Options = {
   // client boundary keeps it.
 };
 
-export default defineConfig([
-  /* ── Root barrel: `import { Button } from "kineto"` */
-  {
-    ...COMMON,
-    entry: { index: "src/index.ts" },
-    /* The barrel is a single bundled module: esbuild inlines all 85 components into one file,
-       and the `"use client"` directives of the inlined sources do NOT survive that merge. Without
-       a directive of its own the barrel is compiled as a Server Component by Next's App Router,
-       and the build dies at page-data collection with `createContext is not a function`. The
-       banner re-establishes one client boundary for the whole barrel.
+/* ── One config, one pass: every component is a subpath entry (`import { Button } from
+     "kineto/button"`). tsup writes `dist/<slug>.{js,d.ts}`; the package.json exports map uses a
+     `./*` wildcard to expose them all without per-entry bookkeeping.
 
-       Trade-off: this makes the barrel client-only, so presentational primitives (badge, input,
-       separator, …) stop being server-renderable when imported from the root. The per-component
-       subpath entries below keep their original per-file directives, so
-       `import { Badge } from "kineto/badge"` is still the server-safe path. */
-    banner: { js: '"use client";' },
-    async onSuccess() {
-      /* Straight copies, deliberately. We ship NO pre-built CSS and declare no `@source` of our
-         own: the consumer's Tailwind build is the single place classes get resolved, so their
-         `@source` line covers our components exactly like their own files, and they get only
-         the utilities they actually use. The cost is that the `@source` is a required setup
-         step — omit it and Tailwind skips node_modules and the components render unstyled — so
-         it leads the README and both stylesheet headers.
-
-         `src/styles/kineto.css` is NOT copied: it's the docs site's aggregator, and its relative
-         `@import "./theme.css"` would resolve to the wrong place from the package root. */
-      await cp("src/styles/theme.css", "theme.css");
-      await cp("src/styles/base.css", "base.css");
-      // eslint-disable-next-line no-console
-      console.log("[kineto] copied theme.css + base.css → package root");
-    },
-  },
-
-  /* ── Per-component subpath entries: `import { Button } from "kineto/components/ui/button"`
-       Object-form entry map (slug → source) keeps tsup in pure-esbuild mode so the
-       `"use client"` banner survives. tsup writes `dist/<slug>.{js,d.ts}`; the package.json
-       exports map uses a `./*` wildcard to expose them all without per-entry bookkeeping. */
-  {
-    ...COMMON,
-    entry: perComponentEntries,
-  },
-]);
+     The root barrel and the stylesheet copies are NOT produced here — `scripts/finalize-dist.mjs`
+     writes them after tsup exits. They can't live in `onSuccess`: that fires when the JS pass
+     finishes, BEFORE the DTS pass, and the DTS pass removes `.d.ts` files in `dist/` that aren't
+     one of its entries — which silently deleted the generated `dist/index.d.ts`. */
+export default defineConfig({
+  ...COMMON,
+  entry: perComponentEntries,
+});

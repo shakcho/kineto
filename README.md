@@ -79,17 +79,38 @@ clean build and completely unstyled components:
 ```
 
 ```tsx
-import { Card } from "kineto/card";        // subpath — server-renderable, ~3× lighter
-import { Button } from "kineto";           // barrel — client-only, pulls in every component
+import { Card } from "kineto/card";        // subpath — always tree-shakes, always server-safe
+import { Button } from "kineto";           // barrel — fine, but see the Next note below
 ```
 
 We ship **no pre-built CSS**. Every class resolves in your Tailwind build from your own config, so
 you get only the utilities you actually use and your overrides win normally.
 
-Prefer the subpath import. The barrel is a single bundled module carrying all 85 components and is
-marked `"use client"` as a whole; subpaths keep their per-component client boundaries, so
-presentational primitives (`badge`, `input`, `separator`) still render on the server. Measured on a
-Next 15 page: 151 kB First Load via `kineto/button` vs 469 kB via the barrel.
+Both forms are tree-shakeable. `dist/index.js` is a re-export map over the per-component files, not
+a bundle, so each component stays its own module and keeps its own `"use client"` boundary — the 20
+directive-free primitives (`badge`, `input`, `container`, …) render on the server through the barrel
+too.
+
+**Next.js users: add one line.** Next turns every `"use client"` module reachable from a barrel into
+a client entry, and client entries are graph roots that webpack will not shake away. Next's own
+remedy rewrites barrel imports to subpath imports at compile time:
+
+```js
+// next.config.mjs
+export default { experimental: { optimizePackageImports: ["kineto"] } };
+```
+
+Measured, Next 14 App Router, page rendering one `<Button>` (First Load JS):
+
+| import | plain | with `optimizePackageImports` |
+| --- | --- | --- |
+| `from "kineto"` | 476 kB | **131 kB** |
+| `from "kineto/button"` | 131 kB | 131 kB |
+
+Bundlers that shake on the module graph directly — Vite, Rollup, plain webpack outside the RSC
+pipeline — need no configuration: there the barrel and the subpath emit byte-identical output
+(3,085 B for one `Button`, vendor external). If you would rather not touch `next.config.mjs`, use
+the subpath import; it is the one form that is optimal everywhere.
 
 All peers (`react`, `react-dom`, `motion`) are external; Radix/lucide/etc. ship as deps.
 
