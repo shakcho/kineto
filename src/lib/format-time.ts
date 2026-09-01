@@ -1,5 +1,5 @@
 /* -------------------------------------------------------------------------------------------------
- * facet — the one time-formatting system
+ * kineto — the one time-formatting system
  *
  * `RelativeTime` renders through these helpers so "2h ago" reads identically everywhere and the
  * absolute tooltip uses one locale format. Keeping the rules here (not inline in a component) is the

@@ -162,7 +162,7 @@ importers:
 
   site:
     dependencies:
-      facet:
+      kineto:
         specifier: workspace:*
         version: link:..
       motion:

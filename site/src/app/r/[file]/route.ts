@@ -1,7 +1,7 @@
 /* -------------------------------------------------------------------------------------------------
  * /r/[file].json — the shadcn-CLI registry endpoint.
  *
- * Serves one static JSON file per registry item (plus `registry.json` index and `facet-theme.json`),
+ * Serves one static JSON file per registry item (plus `registry.json` index and `kineto-theme.json`),
  * so consumers can:  npx shadcn@latest add <site>/r/button.json
  *
  * These are statically generated at `next build` (force-static + generateStaticParams), so a normal
@@ -38,7 +38,7 @@ export async function GET(_req: Request, { params }: { params: { file: string } 
   let body: unknown;
   if (name === "registry") {
     body = buildRegistryIndex(BASE_URL);
-  } else if (name === "facet-theme") {
+  } else if (name === "kineto-theme") {
     body = await buildThemeItem();
   } else if (LIB_ITEMS.some((i) => i.name === name)) {
     body = await buildLibItem(name, BASE_URL);

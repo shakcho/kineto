@@ -1,4 +1,4 @@
-# Facet
+# Kineto
 
 A drop-in library of beautifully animated, copy-paste React components — in the spirit of
 [shadcn/ui](https://ui.shadcn.com), but with **motion as a first-class concern**, powered by
@@ -9,7 +9,7 @@ black box.** Every component is self-contained, readable, themeable via CSS vari
 droppable into any React + Tailwind project with **zero custom runtime or provider required**.
 
 ```
-.                         # repo root = the published `facet` npm package
+.                         # repo root = the published `kineto` npm package
   src/
     lib/
       cn.ts               # cn() = twMerge(clsx(...))
@@ -24,7 +24,9 @@ droppable into any React + Tailwind project with **zero custom runtime or provid
       application/        # app surfaces: stat-card, data-table, sidebar, logo-cloud, …
       charts/             # data viz: area, bar, line, donut + chart-tooltip
     styles/
-      facet.css           # shipped tokens (:root + .dark) + Tailwind v4 @theme + utilities
+      theme.css           # SHIPPED: tokens (:root + .dark) + Tailwind v4 @theme + @utility
+      base.css            # SHIPPED (optional): opinionated document styles
+      kineto.css          # docs-site aggregator — imports both; not published
     index.ts              # public barrel for the npm package
   tsup.config.ts          # library build → dist/ (ESM, per-component + barrel)
   site/                   # the docs site (separate Next.js app; imports the library source)
@@ -32,7 +34,7 @@ droppable into any React + Tailwind project with **zero custom runtime or provid
 
 ## Installation — three ways to consume
 
-facet is both a published library **and** a copy-the-source registry. Pick whichever fits.
+kineto is both a published library **and** a copy-the-source registry. Pick whichever fits.
 
 ### 1. shadcn CLI (copy the source into your project — the community default)
 
@@ -42,7 +44,7 @@ own `components/` and installs the npm deps it needs:
 
 ```bash
 # add the tokens once, then any component(s)
-npx shadcn@latest add https://<your-site>/r/facet-theme.json
+npx shadcn@latest add https://<your-site>/r/kineto-theme.json
 npx shadcn@latest add https://<your-site>/r/button.json
 ```
 
@@ -50,19 +52,44 @@ npx shadcn@latest add https://<your-site>/r/button.json
 and `popover`). Browse the index at `https://<your-site>/r/registry.json`. The theme item carries
 the color tokens; the utility layer it doesn't cover — `bg-dots`/`bg-grid`/`bg-grain`, the
 `bg-gradient-*` set, `shadow-soft`/`shadow-lift`, font mappings — comes from
-`@import "facet/styles.css"`. `GradientText` and `GradientBorder` need that import specifically.
+`@import "kineto/theme.css"`. `GradientText` and `GradientBorder` need that import specifically.
 
 ### 2. npm package (install the built library)
 
 ```bash
-npm i facet
+npm i kineto
+```
+
+Then wire it into your Tailwind entry. **Both lines are required** — the `@import` defines the
+tokens, and the `@source` is what makes Tailwind generate CSS for the classes inside our compiled
+components. Tailwind v4 never scans `node_modules` on its own, so without the `@source` you get a
+clean build and completely unstyled components:
+
+```css
+/* index.css / globals.css */
+@import "tailwindcss";
+
+@import "../node_modules/kineto/theme.css";
+@source "../node_modules/kineto/**/*.js";
+
+/* Optional — opinionated document styles (body, selection, focus ring, scrollbars). */
+@import "../node_modules/kineto/base.css";
+
+/* Your customizations go after this: redefine any token on :root / .dark to re-skin. */
 ```
 
 ```tsx
-import "facet/styles.css";
-import { Button } from "facet";          // barrel
-import { Card } from "facet/card";        // or a tree-shakeable subpath
+import { Card } from "kineto/card";        // subpath — server-renderable, ~3× lighter
+import { Button } from "kineto";           // barrel — client-only, pulls in every component
 ```
+
+We ship **no pre-built CSS**. Every class resolves in your Tailwind build from your own config, so
+you get only the utilities you actually use and your overrides win normally.
+
+Prefer the subpath import. The barrel is a single bundled module carrying all 85 components and is
+marked `"use client"` as a whole; subpaths keep their per-component client boundaries, so
+presentational primitives (`badge`, `input`, `separator`) still render on the server. Measured on a
+Next 15 page: 151 kB First Load via `kineto/button` vs 469 kB via the barrel.
 
 All peers (`react`, `react-dom`, `motion`) are external; Radix/lucide/etc. ship as deps.
 
@@ -70,7 +97,8 @@ All peers (`react`, `react-dom`, `motion`) are external; Radix/lucide/etc. ship 
 
 1. Copy `src/lib/cn.ts`, `src/lib/motion-presets.ts`, and (optionally) `use-reduced-motion.ts`.
 2. Copy any component file from `src/components/**`.
-3. Copy the design tokens from `src/styles/facet.css` into your global stylesheet.
+3. Copy the design tokens from `src/styles/theme.css` into your global stylesheet (and
+   `src/styles/base.css` if you want the document-level styles too).
 
 Each component imports only from `react`, `motion/react`, `@/lib/cn`, `@/lib/motion-presets`,
 Radix (where applicable), and `lucide-react`. Drop it in and it renders and animates — no wiring.

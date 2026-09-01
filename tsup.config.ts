@@ -3,7 +3,7 @@ import { basename, extname, join } from "node:path";
 import { defineConfig, type Options } from "tsup";
 
 /* -------------------------------------------------------------------------------------------------
- * facet — library build
+ * kineto — library build
  *
  * Strategy:
  *  - ONE entry per component file plus a root `src/index.ts` barrel. Per-component entries are
@@ -17,8 +17,11 @@ import { defineConfig, type Options } from "tsup";
  *    Drop a `cjs` format here only if a consumer specifically asks.
  *  - All peers (React/Motion/Radix/Recharts/cmdk/embla/lucide/…) are EXTERNAL. The library ships
  *    ~zero bundled vendor code; consumers dedupe through their own node_modules.
- *  - After bundling, copy `src/styles/facet.css` → `dist/styles.css` so consumers can
- *    `@import "facet/styles.css"`.
+ *  - After bundling, copy the two publishable stylesheets to the PACKAGE ROOT (not `dist/`), so
+ *    they sit at a stable, short path for consumers: `kineto/theme.css` and `kineto/base.css`.
+ *    Root placement matters because the documented setup reaches them by relative path
+ *    (`../node_modules/kineto/theme.css`) alongside the `@source` line, and a `dist/` segment in
+ *    the middle of that is noise the consumer has to get right.
  * ----------------------------------------------------------------------------------------------- */
 
 async function entriesFromDir(dir: string, ext = ".tsx"): Promise<Record<string, string>> {
@@ -32,7 +35,7 @@ async function entriesFromDir(dir: string, ext = ".tsx"): Promise<Record<string,
 }
 
 /* Flat slug → source map. Every component file gets a top-level slug (`button`, `stat-card`,
- * `area-chart`, …) so consumers import as `facet/button`. We verified there are no slug
+ * `area-chart`, …) so consumers import as `kineto/button`. We verified there are no slug
  * collisions across ui / application / charts — if one is ever introduced, this object
  * spread will silently drop the loser, so add a build-time guard in CI before we ship a 1.0. */
 const perComponentEntries: Record<string, string> = {
@@ -91,18 +94,39 @@ const COMMON: Options = {
 };
 
 export default defineConfig([
-  /* ── Root barrel: `import { Button } from "facet"` */
+  /* ── Root barrel: `import { Button } from "kineto"` */
   {
     ...COMMON,
     entry: { index: "src/index.ts" },
+    /* The barrel is a single bundled module: esbuild inlines all 85 components into one file,
+       and the `"use client"` directives of the inlined sources do NOT survive that merge. Without
+       a directive of its own the barrel is compiled as a Server Component by Next's App Router,
+       and the build dies at page-data collection with `createContext is not a function`. The
+       banner re-establishes one client boundary for the whole barrel.
+
+       Trade-off: this makes the barrel client-only, so presentational primitives (badge, input,
+       separator, …) stop being server-renderable when imported from the root. The per-component
+       subpath entries below keep their original per-file directives, so
+       `import { Badge } from "kineto/badge"` is still the server-safe path. */
+    banner: { js: '"use client";' },
     async onSuccess() {
-      await cp("src/styles/facet.css", "dist/styles.css");
+      /* Straight copies, deliberately. We ship NO pre-built CSS and declare no `@source` of our
+         own: the consumer's Tailwind build is the single place classes get resolved, so their
+         `@source` line covers our components exactly like their own files, and they get only
+         the utilities they actually use. The cost is that the `@source` is a required setup
+         step — omit it and Tailwind skips node_modules and the components render unstyled — so
+         it leads the README and both stylesheet headers.
+
+         `src/styles/kineto.css` is NOT copied: it's the docs site's aggregator, and its relative
+         `@import "./theme.css"` would resolve to the wrong place from the package root. */
+      await cp("src/styles/theme.css", "theme.css");
+      await cp("src/styles/base.css", "base.css");
       // eslint-disable-next-line no-console
-      console.log("[facet] copied src/styles/facet.css → dist/styles.css");
+      console.log("[kineto] copied theme.css + base.css → package root");
     },
   },
 
-  /* ── Per-component subpath entries: `import { Button } from "facet/components/ui/button"`
+  /* ── Per-component subpath entries: `import { Button } from "kineto/components/ui/button"`
        Object-form entry map (slug → source) keeps tsup in pure-esbuild mode so the
        `"use client"` banner survives. tsup writes `dist/<slug>.{js,d.ts}`; the package.json
        exports map uses a `./*` wildcard to expose them all without per-entry bookkeeping. */

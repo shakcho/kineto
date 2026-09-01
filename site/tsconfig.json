@@ -19,7 +19,7 @@
     "paths": {
       // Resolution order matters: try the library source (repo root ../src) FIRST, then
       // site-local ./src. The two trees are disjoint (library = components/{ui,blocks,dashboard,
-      // pages} + lib/{cn,motion-presets,use-reduced-motion} + styles/facet.css; site = app,
+      // pages} + lib/{cn,motion-presets,use-reduced-motion} + styles/kineto.css; site = app,
       // components/site, lib/{registry,get-source,highlight}, styles/globals.css), so every
       // `@/...` import resolves to exactly one file with no rewriting.
       "@/*": ["../src/*", "./src/*"]

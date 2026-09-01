@@ -38,7 +38,7 @@ const REASONS = [
 
 export function BentoFeatures() {
   return (
-    <section id="why-facet" className="py-24 sm:py-32">
+    <section id="why-kineto" className="py-24 sm:py-32">
       <div className="container grid gap-14 lg:grid-cols-12 lg:gap-20">
         <motion.div
           variants={staggerContainer(0.08)}
@@ -60,7 +60,7 @@ export function BentoFeatures() {
             variants={fadeUp}
             className="mt-6 max-w-lg text-pretty text-lg leading-8 text-muted-foreground"
           >
-            Facet handles the shared UI foundation: accessible behavior, useful states,
+            Kineto handles the shared UI foundation: accessible behavior, useful states,
             theme tokens, and consistent motion. You get components that work together,
             then adapt the system as your product takes shape.
           </motion.p>

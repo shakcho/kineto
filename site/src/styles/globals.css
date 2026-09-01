@@ -11,7 +11,7 @@
    Anything published in the npm package lives here so the docs site eats its own dog food.
    This file now lives one repo-level up at ../src/styles (the library root); PostCSS/Tailwind
    resolve CSS @import by real path, not the TS `@/` alias, so reach it relatively. */
-@import "../../../src/styles/facet.css";
+@import "../../../src/styles/kineto.css";
 
 /* Keep font files and semantic font roles separate so the theme editor can swap a role without
    overwriting the next/font variable that contains the actual family name. */
@@ -25,7 +25,7 @@
  * Docs-site only: Shiki syntax highlighting dual-theme switching.
  * Light mode uses the inline token color; `.dark` swaps to the `--shiki-dark` variable, so code
  * blocks re-color instantly with the theme toggle. Background is transparent so our container
- * provides the surface. Not shipped in `facet/styles.css` — consumers don't need Shiki classes.
+ * provides the surface. Not shipped in `kineto/theme.css` — consumers don't need Shiki classes.
  * ----------------------------------------------------------------------------------------------- */
 .shiki {
   margin: 0;
@@ -46,7 +46,7 @@
  *
  * The marketing page runs a glassier, more atmospheric treatment than the library's default
  * surfaces — translucent panels, gradient hairline borders, and brand bloom. None of this ships
- * in `facet/styles.css`; consumers get the flat, predictable Card. Keeping it here means the
+ * in `kineto/theme.css`; consumers get the flat, predictable Card. Keeping it here means the
  * homepage can be art-directed without drifting the components the docs actually document.
  *
  * Everything derives from the existing HSL tokens, so light/dark both work off one definition:

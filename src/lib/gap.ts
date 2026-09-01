@@ -1,5 +1,5 @@
 /* -------------------------------------------------------------------------------------------------
- * facet — the one spacing scale
+ * kineto — the one spacing scale
  *
  * Every layout primitive (Stack, Flex, Grid) takes its `gap` from this single token set, and Spacer
  * sizes from the same steps. Codifying the scale here is the whole point: people compose with

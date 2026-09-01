@@ -1,19 +1,20 @@
 /* -------------------------------------------------------------------------------------------------
- * facet/styles.css
- * The shippable stylesheet for the `facet` npm package. Import once after Tailwind:
+ * kineto/theme.css — design tokens, theme mapping, and custom utilities.
+ *
+ * This is the ONLY stylesheet the package requires. It defines things (CSS variables, `@theme`
+ * entries, `@utility` rules) and emits almost nothing on its own — Tailwind generates the real
+ * CSS from the classes it finds in your source and in ours. Register ours with `@source` so the
+ * component classes survive your build:
  *
  *   @import "tailwindcss";
- *   @import "facet/styles.css";
+ *   @import "../node_modules/kineto/theme.css";
+ *   @source "../node_modules/kineto/dist";
  *
- * Provides:
- *  - HSL token system (light + .dark)
- *  - Tailwind v4 `@theme inline` mapping so utilities like `bg-brand`, `text-success`, `shadow-lift`,
- *    `font-display`, `rounded-xl`, etc. resolve.
- *  - Stronger `--ease-out` / `--ease-in-out` curves than the browser defaults.
- *  - The atmospheric utilities used by blocks: `container`, `bg-dots`, `bg-grid`, `bg-grain`.
- *  - A small base layer (selection / focus / scrollbar) so components feel finished out of the box.
+ * Without that `@source` line Tailwind never scans node_modules and every component renders
+ * unstyled. Override any token by redefining it on `:root` / `.dark` AFTER the import.
  *
- * Consumers can override any token by redefining it on `:root` / `.dark` AFTER the import.
+ * Opinionated global styles (body background, selection, focus ring, scrollbars) are NOT here —
+ * a library has no business restyling your document. Import `kineto/base.css` if you want them.
  * ----------------------------------------------------------------------------------------------- */
 
 /* Class-based dark mode: `dark:` utilities apply inside any `.dark` ancestor. */
@@ -330,39 +331,13 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* The one global rule theme.css carries, and it is load-bearing: 46 components spell borders as
+   width-only (`border`, `border-t`) and inherit the color from here. Tailwind v4 defaults the
+   border color to `currentColor`, so without this every one of those borders would take the text
+   color. This is the same rule shadcn writes into your globals.css; we ship it because our
+   components are compiled and cannot be edited. It sits in a layer, so your rules outrank it. */
 @layer base {
   * {
     @apply border-border;
-  }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "ss01", "cv01", "cv11";
-    text-rendering: optimizeLegibility;
-  }
-
-  /* Editorial serif display: optical sizing on, restrained tracking. */
-  .font-display {
-    font-optical-sizing: auto;
-    letter-spacing: -0.015em;
-  }
-
-  ::selection {
-    background-color: hsl(var(--brand) / 0.24);
-  }
-
-  :focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
-  }
-
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: hsl(var(--border)) transparent;
   }
 }

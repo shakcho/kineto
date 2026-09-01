@@ -1,5 +1,5 @@
 /* -------------------------------------------------------------------------------------------------
- * facet — shadcn-CLI registry builder (pure, server-only)
+ * kineto — shadcn-CLI registry builder (pure, server-only)
  *
  * Turns the library's real component source (read via getSource) + the docs `registry` metadata
  * into shadcn-spec registry-item JSON, so a consumer can run:
@@ -8,7 +8,7 @@
  *
  * and get `button.tsx` + its internal deps (cn, motion-presets) written into their own project,
  * with npm deps auto-installed. This is the SECOND distribution channel — purely additive to the
- * existing `npm i facet` library path (tsup/dist, untouched).
+ * existing `npm i kineto` library path (tsup/dist, untouched).
  *
  * Dependency classification is derived from the source itself, so it never drifts:
  *   - `@/components/<dir>/<name>` / `@/lib/<name>` imports → `registryDependencies` (other items)
@@ -63,7 +63,7 @@ export const LIB_ITEMS = [
     type: "registry:lib" as const,
     target: "lib/cn.ts",
     title: "cn",
-    description: "clsx + tailwind-merge class combiner used by every facet component.",
+    description: "clsx + tailwind-merge class combiner used by every kineto component.",
   },
   {
     name: "gap",
@@ -87,7 +87,7 @@ export const LIB_ITEMS = [
     type: "registry:lib" as const,
     target: "lib/motion-presets.ts",
     title: "Motion presets",
-    description: "Shared spring/tween curves and animation variants — facet's motion vocabulary.",
+    description: "Shared spring/tween curves and animation variants — kineto's motion vocabulary.",
   },
   {
     name: "use-reduced-motion",
@@ -252,19 +252,19 @@ function cssVarsFromBlock(css: string, selector: string): Record<string, string>
 }
 
 /**
- * Theme item built from the library's `src/styles/facet.css`. Ships the color/radius/shadow tokens
+ * Theme item built from the library's `src/styles/kineto.css`. Ships the color/radius/shadow tokens
  * as shadcn `cssVars` (light from `:root`, dark from `.dark`) so installed components render with
- * facet's palette. The full atmospheric layer (@theme font maps, bg-dots/grid/grain utilities) is
- * available via `@import "facet/styles.css"` — documented in the README.
+ * kineto's palette. The full atmospheric layer (@theme font maps, bg-dots/grid/grain utilities) is
+ * available via `@import "kineto/theme.css"` — documented in the README.
  */
 export async function buildThemeItem(): Promise<ShadcnRegistryItem> {
-  const css = await fs.readFile(path.join(repoRoot, "src/styles/facet.css"), "utf8");
+  const css = await fs.readFile(path.join(repoRoot, "src/styles/kineto.css"), "utf8");
   return {
     $schema: ITEM_SCHEMA,
-    name: "facet-theme",
+    name: "kineto-theme",
     type: "registry:style",
-    title: "facet theme",
-    description: "facet design tokens — colors, radius, shadows (light + dark).",
+    title: "kineto theme",
+    description: "kineto design tokens — colors, radius, shadows (light + dark).",
     files: [],
     cssVars: {
       light: cssVarsFromBlock(css, ":root"),
@@ -276,7 +276,7 @@ export async function buildThemeItem(): Promise<ShadcnRegistryItem> {
 /** The registry index served at /r/registry.json (discovery; the CLI fetches per-item URLs). */
 export function buildRegistryIndex(baseUrl: string) {
   const items = [
-    { name: "facet-theme", type: "registry:style", title: "facet theme" },
+    { name: "kineto-theme", type: "registry:style", title: "kineto theme" },
     ...LIB_ITEMS.map((i) => ({ name: i.name, type: i.type, title: i.title })),
     ...registry.map((e) => ({
       name: e.slug,
@@ -287,7 +287,7 @@ export function buildRegistryIndex(baseUrl: string) {
   ];
   return {
     $schema: REGISTRY_SCHEMA,
-    name: "facet",
+    name: "kineto",
     homepage: baseUrl,
     items,
   };
@@ -297,7 +297,7 @@ export function buildRegistryIndex(baseUrl: string) {
 export function allRegistryFiles(): string[] {
   return [
     "registry.json",
-    "facet-theme.json",
+    "kineto-theme.json",
     ...LIB_ITEMS.map((i) => `${i.name}.json`),
     ...registry.map((e) => `${e.slug}.json`),
   ];

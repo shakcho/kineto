@@ -1,5 +1,5 @@
 /* -------------------------------------------------------------------------------------------------
- * facet — props Playground configuration
+ * kineto — props Playground configuration
  *
  * A lightweight, in-docs "Storybook" controls layer: render the REAL component live and re-render
  * it as the reader toggles props. Most controls are derived automatically from the prop metadata

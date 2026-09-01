@@ -1,5 +1,5 @@
 {
-  "name": "facet",
+  "name": "kineto",
   "version": "0.1.0",
   "description": "A drop-in library of beautifully animated, copy-paste React components — shadcn DNA, motion-first.",
   "type": "module",
@@ -14,15 +14,27 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css",
+    "./theme.css": "./theme.css",
+    "./base.css": "./base.css",
     "./package.json": "./package.json",
     "./*": {
       "types": "./dist/*.d.ts",
       "import": "./dist/*.js"
     }
   },
+  "//typesVersions": "Fallback for moduleResolution: node (node10), which ignores `exports` entirely — including the tsconfig create-next-app still generates. Without it, `import { Card } from \"kineto/card\"` resolves at runtime but fails typecheck with TS2307. The second path is load-bearing: the `*` pattern also matches the BARE `kineto` specifier (as an empty subpath), which would shadow the top-level `types` field and resolve to a nonexistent `dist/.d.ts`. TS tries each target in order, so the root falls through to index.d.ts while real subpaths still hit their own file first. Cost of the fallback: a typo'd subpath silently types as the barrel instead of erroring.",
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./dist/*.d.ts",
+        "./dist/index.d.ts"
+      ]
+    }
+  },
   "files": [
     "dist",
+    "theme.css",
+    "base.css",
     "README.md",
     "LICENSE"
   ],
@@ -40,17 +52,18 @@
   ],
   "author": "Sakti Kumar Chourasia",
   "license": "MIT",
+  "packageManager": "pnpm@10.33.2",
   "repository": {
     "type": "git",
-    "url": "https://github.com/shakcho/facet.git"
+    "url": "https://github.com/shakcho/kineto.git"
   },
-  "homepage": "https://github.com/shakcho/facet#readme",
+  "homepage": "https://github.com/shakcho/kineto#readme",
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "dev": "pnpm --filter facet-site dev",
-    "site:build": "pnpm --filter facet-site build",
+    "dev": "pnpm --filter kineto-site dev",
+    "site:build": "pnpm --filter kineto-site build",
     "typecheck:lib": "tsc -p tsconfig.lib.json",
     "build:lib": "pnpm typecheck:lib && tsup",
     "prepublishOnly": "pnpm build:lib",

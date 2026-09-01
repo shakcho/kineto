@@ -20,9 +20,9 @@ export function generateMetadata({
   params: { slug: string };
 }): Metadata {
   const entry = getEntry(params.slug);
-  if (!entry) return { title: "Not found — Facet" };
+  if (!entry) return { title: "Not found — Kineto" };
   return {
-    title: `${entry.title} — Facet`,
+    title: `${entry.title} — Kineto`,
     description: entry.description,
   };
 }

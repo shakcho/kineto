@@ -36,7 +36,7 @@ export function ShowcaseSection() {
               variants={fadeUp}
               className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground"
             >
-              Add one control or use Facet as the base layer for a product. Every component
+              Add one control or use Kineto as the base layer for a product. Every component
               works on its own, while shared tokens and motion presets keep the whole set
               coherent as you adapt it.
             </motion.p>

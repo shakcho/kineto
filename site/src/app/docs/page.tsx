@@ -5,8 +5,8 @@ import { ArrowUpRight } from "lucide-react";
 import { categories, entriesByCategory } from "@/lib/registry";
 
 export const metadata: Metadata = {
-  title: "Components — Facet",
-  description: "Browse every primitive and block in the Facet library.",
+  title: "Components — Kineto",
+  description: "Browse every primitive and block in the Kineto library.",
 };
 
 export default function DocsIndexPage() {

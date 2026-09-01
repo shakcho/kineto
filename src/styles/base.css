@@ -1,0 +1,46 @@
+/* -------------------------------------------------------------------------------------------------
+ * kineto/base.css — OPTIONAL opinionated global styles.
+ *
+ * Import this only if you want kineto to style your document, not just your components: body
+ * background/foreground/font, smooth scrolling, the display-serif optical tweak, selection
+ * color, focus-visible ring, and thin themed scrollbars.
+ *
+ *   @import "../node_modules/kineto/theme.css";
+ *   @import "../node_modules/kineto/base.css";
+ *
+ * Requires theme.css (it reads --brand, --ring, --border). Skipping this file costs you nothing
+ * structural — every component still renders correctly; the page around them just stays yours.
+ * ----------------------------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Editorial serif display: optical sizing on, restrained tracking. */
+  .font-display {
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: hsl(var(--brand) / 0.24);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}

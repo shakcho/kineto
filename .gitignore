@@ -1,7 +1,10 @@
 # dependencies
-/node_modules
+# NB: no leading slash — a leading `/` anchors to the repo root and misses `site/node_modules`,
+# which is how pnpm's workspace symlink (site/node_modules/<pkg> -> ../..) got committed once.
+node_modules/
 /.pnp
 .pnp.js
+.pnpm-store/
 
 # next.js (docs site lives in site/)
 /.next/
@@ -15,6 +18,9 @@
 # library build (tsup → published via `pnpm pack` / `pnpm publish`)
 /dist
 *.tgz
+# stylesheets copied to the package root at build time; the sources live in src/styles/
+/theme.css
+/base.css
 
 # misc
 .DS_Store

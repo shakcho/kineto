@@ -1,0 +1,89 @@
+name: Release to npm
+
+# Publishing is driven by GitHub Releases, not by pushes to main: cutting a release is a
+# deliberate act, and the release page doubles as the changelog. `workflow_dispatch` is there so
+# you can rehearse the whole thing (dry_run: true) before trusting it with a real publish.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and pack, but do not publish"
+        type: boolean
+        default: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Required for npm provenance — lets the job mint an OIDC token so npm can attest that this
+      # tarball was built by this workflow, from this commit. Shows as a "Provenance" badge on the
+      # package page. Needs the repo to be PUBLIC; drop the --provenance flag below if it is not.
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # No version pinned here on purpose — action-setup reads the `packageManager` field in
+      # package.json, so CI and your machine can never drift apart.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          # Writes the .npmrc that makes NODE_AUTH_TOKEN work in the publish step.
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+
+      # A release tag that disagrees with package.json means someone forgot to bump. Publishing
+      # anyway would put a version on npm that no git tag points at — unfixable, since npm
+      # versions are immutable. Fail loudly instead.
+      - name: Verify tag matches package.json version
+        if: github.event_name == 'release'
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG=$(node -p "require('./package.json').version")
+          echo "tag=$TAG package.json=$PKG"
+          if [ "$TAG" != "$PKG" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $PKG. Bump the version, or retag."
+            exit 1
+          fi
+
+      # Runs `tsc -p tsconfig.lib.json` then tsup. A type error fails the release here rather
+      # than after something unusable is already on the registry.
+      - run: pnpm build:lib
+
+      # Cheap guard against shipping an empty or malformed package: the barrel, its types, and
+      # both stylesheets must exist, and the tarball must actually contain them.
+      - name: Verify package contents
+        run: |
+          set -e
+          for f in dist/index.js dist/index.d.ts theme.css base.css; do
+            test -s "$f" || { echo "::error::missing or empty: $f"; exit 1; }
+          done
+          npm pack --dry-run
+          node -e "
+            const { execSync } = require('child_process');
+            const files = JSON.parse(execSync('npm pack --dry-run --json'))[0].files.map(f => f.path);
+            const required = ['dist/index.js', 'dist/index.d.ts', 'theme.css', 'base.css', 'README.md', 'LICENSE'];
+            const missing = required.filter(r => !files.includes(r));
+            if (missing.length) { console.error('::error::tarball missing ' + missing.join(', ')); process.exit(1); }
+            console.log('tarball ok — ' + files.length + ' files');
+          "
+
+      - name: Publish
+        if: github.event_name == 'release' || inputs.dry_run == false
+        # npm rather than `pnpm publish`: pnpm runs git cleanliness checks that a detached-HEAD
+        # tag checkout trips over, and npm's --provenance is the better-supported path.
+        # `--access public` matters on the first publish of any scoped name.
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Dry run summary
+        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+        run: echo "Dry run — built and packed, nothing published. Re-run with dry_run unchecked, or publish a GitHub Release."

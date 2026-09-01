@@ -1,4 +1,4 @@
-# facet is a single repo with two deliverables:
+# kineto is a single repo with two deliverables:
 #   - the library  → published from the repo root (./package.json, built by tsup into ./dist)
 #   - the docs site → the `site/` member below (Next.js app that imports the library *source*
 #                     across the folder boundary via the `@/* -> ["../src/*","./src/*"]` alias)

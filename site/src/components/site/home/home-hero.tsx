@@ -18,7 +18,7 @@ export function HomeHero() {
     if (!origin && typeof window !== "undefined") setOrigin(window.location.origin);
   }, [origin]);
 
-  const installCmd = `npx shadcn@latest add ${origin || "https://facet.dev"}/r/button.json`;
+  const installCmd = `npx shadcn@latest add ${origin || "https://kineto.dev"}/r/button.json`;
 
   return (
     <section className="relative overflow-hidden border-b border-border py-16 sm:py-24 lg:py-28">
@@ -50,7 +50,7 @@ export function HomeHero() {
               variants={fadeUp}
               className="mt-7 max-w-xl text-pretty text-lg leading-8 text-muted-foreground"
             >
-              Built on shadcn/ui, Facet gives you accessible base components, editable
+              Built on shadcn/ui, Kineto gives you accessible base components, editable
               theme tokens, and shared motion presets. Use the defaults as they are, or
               shape the source into a system that feels like your product.
             </motion.p>
@@ -66,7 +66,7 @@ export function HomeHero() {
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <a href="#why-facet">See the foundation</a>
+                <a href="#why-kineto">See the foundation</a>
               </Button>
             </motion.div>
 

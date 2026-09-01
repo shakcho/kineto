@@ -120,9 +120,9 @@ const studioFontVars = [
 ].join(" ");
 
 export const metadata: Metadata = {
-  title: "Facet — a foundation for your React design system",
+  title: "Kineto — a foundation for your React design system",
   description:
-    "Built on shadcn/ui, Facet gives you accessible React components, editable theme tokens, and shared motion presets for a design system you own.",
+    "Built on shadcn/ui, Kineto gives you accessible React components, editable theme tokens, and shared motion presets for a design system you own.",
 };
 
 // Set an explicitly saved dark theme before paint. The site otherwise opens in its warm light theme.

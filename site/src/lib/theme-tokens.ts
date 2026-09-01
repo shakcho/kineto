@@ -1,12 +1,12 @@
 /* -------------------------------------------------------------------------------------------------
  * Theme Studio model.
  *
- * Every visual decision in facet is a CSS variable, which is what makes a live editor possible at
+ * Every visual decision in kineto is a CSS variable, which is what makes a live editor possible at
  * all: write `--brand` on an element and everything beneath it re-skins, with no re-render and no
  * rebuild. This file holds the vocabulary — which variables are editable, what fonts are on offer,
  * and the presets — plus the HSL⇄hex conversion the color inputs need.
  *
- * Colors are stored the way facet stores them: a bare `H S% L%` triple, so consumers can compose
+ * Colors are stored the way kineto stores them: a bare `H S% L%` triple, so consumers can compose
  * them with alpha (`hsl(var(--brand) / 0.2)`). `<input type="color">` only speaks hex, hence the
  * conversion either side of the picker.
  * ----------------------------------------------------------------------------------------------- */
@@ -221,7 +221,7 @@ const SPECS: PresetSpec[] = [
   {
     id: "ember",
     label: "Ember",
-    note: "Facet's own — warm charcoal and a serif",
+    note: "Kineto's own — warm charcoal and a serif",
     swatch: "#f97316",
     mode: "dark",
     radius: "0.85rem",

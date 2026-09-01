@@ -6,7 +6,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { CodeBlock } from "@/components/site/code-block";
 
 /**
- * The two ways to consume a facet component, side by side:
+ * The two ways to consume a kineto component, side by side:
  *   - shadcn CLI — copies the source into the consumer's own project (the community's default)
  *   - npm        — installs the published library and imports the component
  *
@@ -33,7 +33,7 @@ export function InstallTabs({ slug }: { slug: string }) {
       <TabsContent value="cli">
         <p className="mb-3 text-sm text-muted-foreground">
           Copies the source straight into your project — yours to own and edit. Run the theme once
-          (<code className="font-mono text-xs">facet-theme</code>) so the tokens are present.
+          (<code className="font-mono text-xs">kineto-theme</code>) so the tokens are present.
         </p>
         <CodeBlock language="bash" code={`npx shadcn@latest add ${registryUrl}`} />
       </TabsContent>
@@ -41,11 +41,11 @@ export function InstallTabs({ slug }: { slug: string }) {
         <p className="mb-3 text-sm text-muted-foreground">
           Installs the published library; import the component (or its tree-shakeable subpath).
         </p>
-        <CodeBlock language="bash" code={`npm i facet`} />
+        <CodeBlock language="bash" code={`npm i kineto`} />
         <div className="mt-3">
           <CodeBlock
             language="tsx"
-            code={`import "facet/styles.css";\nimport { /* ... */ } from "facet/${slug}";`}
+            code={`import "kineto/theme.css";\nimport { /* ... */ } from "kineto/${slug}";`}
           />
         </div>
       </TabsContent>

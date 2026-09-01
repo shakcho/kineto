@@ -1,0 +1,20 @@
+/* -------------------------------------------------------------------------------------------------
+ * kineto.css — the docs site's entry point, and nothing else.
+ *
+ * The publishable stylesheet is split in two, because an npm consumer and this repo want
+ * different things:
+ *
+ *   theme.css  tokens, `@theme` mapping, `@utility` definitions, and the one load-bearing
+ *              border-color rule. Required. Shipped to the package root as `kineto/theme.css`.
+ *   base.css   opinionated document styles (body, selection, focus ring, scrollbars).
+ *              Optional. Shipped as `kineto/base.css`.
+ *
+ * The docs site wants both — it IS the showcase, so it opts into the full opinionated look.
+ * Consumers get to choose. Keep this file as the union of the two so the site's globals.css
+ * (and anything else in-repo) has a single thing to import.
+ *
+ * Add new tokens/utilities to theme.css and new document-level styles to base.css — never here.
+ * ----------------------------------------------------------------------------------------------- */
+
+@import "./theme.css";
+@import "./base.css";

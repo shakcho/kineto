@@ -1,10 +1,10 @@
 import * as React from "react";
 
 /**
- * The Facet brand mark — a bespoke faceted gem drawn from scratch (not a stock/AI icon).
+ * The Kineto brand mark — a bespoke faceted gem drawn from scratch (not a stock/AI icon).
  * Strokes use `currentColor` so it inherits text color and themes with light/dark.
  */
-export function FacetMark({ className }: { className?: string }) {
+export function KinetoMark({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"

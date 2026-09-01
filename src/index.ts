@@ -1,7 +1,7 @@
 /* -------------------------------------------------------------------------------------------------
- * facet — public package surface
- * Re-exports every component and helper consumers can `import { ... } from "facet"`.
- * Subpath imports also work (`import { Button } from "facet/button"`) — those resolve to the
+ * kineto — public package surface
+ * Re-exports every component and helper consumers can `import { ... } from "kineto"`.
+ * Subpath imports also work (`import { Button } from "kineto/button"`) — those resolve to the
  * per-component dist file built by tsup, which is what bundlers tree-shake against.
  *
  * Anything documentation-site-specific (registry, source loaders, Shiki highlighter, the docs

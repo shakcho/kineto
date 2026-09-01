@@ -16,7 +16,7 @@ import { cn } from "@/lib/cn";
  * child rather than an animated `--angle`, because interpolating a custom property needs
  * `@property` registration and that can't ride along in a copy-pasted component file.
  *
- * Needs facet's stylesheet for the `bg-gradient-*` utilities (`@import "facet/styles.css"`). */
+ * Needs kineto's stylesheet for the `bg-gradient-*` utilities (`@import "kineto/theme.css"`). */
 
 export interface GradientBorderProps extends React.HTMLAttributes<HTMLDivElement> {
   /** `brand` uses the accent ramp; `neutral` uses the hairline that fades as it falls. */

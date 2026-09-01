@@ -432,8 +432,8 @@ export function InlineEditDemo() {
 export function CopyButtonDemo() {
   return (
     <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/40 px-3 py-2">
-      <code className="font-mono text-sm">npm i facet</code>
-      <CopyButton value="npm i facet" />
+      <code className="font-mono text-sm">npm i kineto</code>
+      <CopyButton value="npm i kineto" />
     </div>
   );
 }
@@ -457,7 +457,7 @@ export function KbdDemo() {
 }
 
 export function CodeBlockDemo() {
-  const code = `import { Button } from "facet";
+  const code = `import { Button } from "kineto";
 
 export function Save() {
   return <Button variant="brand">Save changes</Button>;
@@ -665,7 +665,7 @@ export function SeparatorDemo() {
   return (
     <div className="mx-auto max-w-sm">
       <div className="space-y-1">
-        <h4 className="font-display text-sm font-semibold">Facet</h4>
+        <h4 className="font-display text-sm font-semibold">Kineto</h4>
         <p className="text-sm text-muted-foreground">Source-owned components.</p>
       </div>
       <Separator className="my-4" />
@@ -1100,7 +1100,7 @@ export function BreadcrumbsDemo() {
       items={[
         { label: <Home className="size-4" />, href: "#" },
         { label: "Projects", href: "#" },
-        { label: "Facet", href: "#" },
+        { label: "Kineto", href: "#" },
         { label: "Settings" },
       ]}
     />
@@ -1353,7 +1353,7 @@ export function HoverCardDemo() {
     <div className="flex justify-center">
       <HoverCard>
         <HoverCardTrigger asChild>
-          <Button variant="link">@facet</Button>
+          <Button variant="link">@kineto</Button>
         </HoverCardTrigger>
         <HoverCardContent className="w-72">
           <div className="flex gap-3">
@@ -1361,7 +1361,7 @@ export function HoverCardDemo() {
               <AvatarFallback>F</AvatarFallback>
             </Avatar>
             <div className="space-y-1">
-              <p className="text-sm font-medium text-foreground">Facet</p>
+              <p className="text-sm font-medium text-foreground">Kineto</p>
               <p className="text-sm text-muted-foreground">
                 Motion-first components with shadcn DNA.
               </p>
@@ -1913,7 +1913,7 @@ export function SidebarDemo() {
         brand={
           <div className="flex items-center gap-2 px-1 py-1.5 text-sm font-semibold">
             <LayoutGrid className="size-4 text-brand" />
-            Facet
+            Kineto
           </div>
         }
         footer={

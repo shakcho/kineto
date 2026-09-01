@@ -35,8 +35,8 @@ type Mode = "light" | "dark";
 
 const RADIUS_VAR = "--radius";
 /**
- * Tokens facet ships UNSET, resolved through a `var(--x, var(--fallback))` fallback at the point
- * of use (see the gradient note in `facet.css`). Reading them off the page gives an empty string,
+ * Tokens kineto ships UNSET, resolved through a `var(--x, var(--fallback))` fallback at the point
+ * of use (see the gradient note in `kineto.css`). Reading them off the page gives an empty string,
  * so the editor shows — and previews — the token they fall back to until someone pins them.
  */
 const DERIVED_TOKENS: Record<string, string> = {

@@ -13,8 +13,8 @@ import { cn } from "@/lib/cn";
  * period, landing where it started. Both modes read the same `--gradient-from` / `--gradient-to`
  * stops, so a themed gradient stays themed here.
  *
- * Renders a `<span>`; wrap it in whatever heading you need. Needs facet's stylesheet for the
- * `bg-gradient-*` utilities (`@import "facet/styles.css"`). */
+ * Renders a `<span>`; wrap it in whatever heading you need. Needs kineto's stylesheet for the
+ * `bg-gradient-*` utilities (`@import "kineto/theme.css"`). */
 
 export interface GradientTextProps extends HTMLMotionProps<"span"> {
   /** Pan the ramp across the text on a loop. Ignored under `prefers-reduced-motion`. */
