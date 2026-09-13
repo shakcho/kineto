@@ -5,12 +5,13 @@
  * so consumers can:  npx shadcn@latest add <site>/r/button.json
  *
  * These are statically generated at `next build` (force-static + generateStaticParams), so a normal
- * Next deployment serves them as plain JSON with no server work. Set NEXT_PUBLIC_SITE_URL in
- * production so the cross-item `registryDependencies` URLs point at the deployed origin; locally it
- * falls back to http://localhost:3000, which is what `shadcn add http://localhost:3000/r/...` uses.
+ * Next deployment serves them as plain JSON with no server work. The cross-item
+ * `registryDependencies` are ABSOLUTE URLs fixed at build time by `siteUrl()`, which derives the
+ * origin from Vercel's own env vars and refuses to fall back to localhost on a hosted build.
  * ----------------------------------------------------------------------------------------------- */
 
 import { getEntry } from "@/lib/registry";
+import { siteUrl } from "@/lib/site-url";
 import {
   allRegistryFiles,
   buildComponentItem,
@@ -26,7 +27,9 @@ export function generateStaticParams() {
   return allRegistryFiles().map((file) => ({ file }));
 }
 
-const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+/* Resolved once per build. See `siteUrl()` — this value is baked into every item's absolute
+   `registryDependencies`, so getting it wrong silently breaks `shadcn add` for all consumers. */
+const BASE_URL = siteUrl();
 
 export async function GET(_req: Request, { params }: { params: { file: string } }) {
   const { file } = params;

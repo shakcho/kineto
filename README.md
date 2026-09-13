@@ -79,8 +79,8 @@ clean build and completely unstyled components:
 ```
 
 ```tsx
-import { Card } from "kineto/card";        // subpath — always tree-shakes, always server-safe
-import { Button } from "kineto";           // barrel — fine, but see the Next note below
+import { Button } from "kineto";           // root import — tree-shakes
+import { Card } from "kineto/card";        // subpath — identical output, zero config
 ```
 
 We ship **no pre-built CSS**. Every class resolves in your Tailwind build from your own config, so
@@ -91,26 +91,30 @@ a bundle, so each component stays its own module and keeps its own `"use client"
 directive-free primitives (`badge`, `input`, `container`, …) render on the server through the barrel
 too.
 
-**Next.js users: add one line.** Next turns every `"use client"` module reachable from a barrel into
-a client entry, and client entries are graph roots that webpack will not shake away. Next's own
-remedy rewrites barrel imports to subpath imports at compile time:
+**One exception — a Next.js Server Component importing the barrel.** Next registers a client entry
+for every `"use client"` module a Server Component can reach through a barrel, and client entries are
+graph roots webpack will not shake away. This is a Next limitation that applies to any component
+library, not something specific to kineto. Client Components are unaffected — they shake normally.
+
+Measured, Next 14.2 App Router, page rendering one component (First Load JS):
+
+| | plain | with `optimizePackageImports` |
+| --- | --- | --- |
+| **Server** Component, `from "kineto"` | 476 kB | **130 kB** |
+| **Client** Component, `from "kineto"` | 130 kB | 130 kB |
+| any component, `from "kineto/button"` | 130 kB | 130 kB |
+
+Next's own remedy rewrites barrel imports to subpath imports at compile time — add it once and the
+root import is optimal everywhere:
 
 ```js
-// next.config.mjs
+// next.config.mjs  (top-level `optimizePackageImports` in Next 15+)
 export default { experimental: { optimizePackageImports: ["kineto"] } };
 ```
 
-Measured, Next 14 App Router, page rendering one `<Button>` (First Load JS):
-
-| import | plain | with `optimizePackageImports` |
-| --- | --- | --- |
-| `from "kineto"` | 476 kB | **131 kB** |
-| `from "kineto/button"` | 131 kB | 131 kB |
-
-Bundlers that shake on the module graph directly — Vite, Rollup, plain webpack outside the RSC
-pipeline — need no configuration: there the barrel and the subpath emit byte-identical output
-(3,085 B for one `Button`, vendor external). If you would rather not touch `next.config.mjs`, use
-the subpath import; it is the one form that is optimal everywhere.
+Everywhere else — Vite, Rollup, plain webpack outside the RSC pipeline — no configuration is needed:
+the barrel and the subpath emit byte-identical output (3,085 B for one `Button`, vendor external).
+The subpath import is simply the form that is optimal in every case with no setup.
 
 All peers (`react`, `react-dom`, `motion`) are external; Radix/lucide/etc. ship as deps.
 

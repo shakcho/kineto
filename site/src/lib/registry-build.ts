@@ -302,3 +302,37 @@ export function allRegistryFiles(): string[] {
     ...registry.map((e) => `${e.slug}.json`),
   ];
 }
+
+/* -------------------------------------------------------------------------------------------------
+ * Public export names for one component file, in source order.
+ *
+ * Feeds the docs "npm" install tab, which used to print a `/* ... *\/` placeholder instead of the
+ * names you would actually import. Components declare exports two ways — a trailing
+ * `export { A, B }` block (72 files) or inline `export const` / `export function` (13 files, mostly
+ * charts and the composite application blocks) — so both are collected and ordered by position.
+ *
+ * Values only: `export type` / `export interface` and `export { type X }` are filtered out, since
+ * the snippet is a runtime import. Re-exports (`export { x } from "./y"`) are skipped too — no
+ * component uses them today, and they would name something this file does not define.
+ * ----------------------------------------------------------------------------------------------- */
+export function exportNames(source: string): string[] {
+  const found: { name: string; pos: number }[] = [];
+
+  // `export { Accordion, AccordionItem as Item, type Gap }` — but not `export { x } from "./y"`
+  for (const m of source.matchAll(/export\s*\{([^}]*)\}\s*(?!from)/g)) {
+    for (const part of m[1]!.split(",")) {
+      const spec = part.trim();
+      if (!spec || /^type\s/.test(spec)) continue;
+      const name = spec.split(/\s+as\s+/).pop()!.trim();
+      if (/^[A-Za-z_$][\w$]*$/.test(name)) found.push({ name, pos: m.index! });
+    }
+  }
+
+  // `export const Foo = ...` / `export function Foo(...)`
+  for (const m of source.matchAll(/export\s+(?:const|function)\s+([A-Za-z_$][\w$]*)/g)) {
+    found.push({ name: m[1]!, pos: m.index! });
+  }
+
+  found.sort((a, b) => a.pos - b.pos);
+  return [...new Set(found.map((f) => f.name))];
+}

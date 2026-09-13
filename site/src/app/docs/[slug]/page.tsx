@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { getEntry, registry } from "@/lib/registry";
 import { getSource } from "@/lib/get-source";
+import { exportNames } from "@/lib/registry-build";
 import { highlightCode } from "@/lib/highlight";
 import { ComponentPreview } from "@/components/site/component-preview";
 import { PropTable } from "@/components/site/prop-table";
@@ -37,6 +38,8 @@ export default async function ComponentDocPage({
 
   const source = await getSource(entry.sourcePath);
   const sourceHtml = await highlightCode(source, "tsx");
+  // Real export names for the npm install snippet, parsed from the source we already loaded.
+  const exports = exportNames(source);
   const Demo = entry.demo;
 
   // The static preview is rendered on the server (it needs the Shiki-highlighted source). When the
@@ -68,7 +71,7 @@ export default async function ComponentDocPage({
         <h2 className="mb-4 font-display text-xl font-semibold tracking-tight">
           Install
         </h2>
-        <InstallTabs slug={entry.slug} />
+        <InstallTabs slug={entry.slug} exportNames={exports} />
       </section>
 
       <section className="mt-12">
