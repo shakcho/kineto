@@ -68,6 +68,28 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import {
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { Field, FieldGroup, FieldLegend, FieldSet } from "@/components/ui/field";
 import { Combobox, MultiCombobox } from "@/components/ui/combobox";
 import { InputGroup, InputGroupTextarea } from "@/components/ui/input-group";
@@ -2060,5 +2082,61 @@ export function ComboboxDemo() {
         />
       </Field>
     </div>
+  );
+}
+
+export function AlertDialogDemo() {
+  const [archived, setArchived] = React.useState(false);
+
+  return (
+    <div className="grid justify-items-center gap-3">
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button variant="outline">Archive project</Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Archive this project?</AlertDialogTitle>
+            <AlertDialogDescription>
+              The project will be removed from your active workspace. You can restore it later.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction variant="destructive" onClick={() => setArchived(true)}>
+              Archive
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      {archived && <p role="status" className="text-sm text-muted-foreground">Project archived.</p>}
+    </div>
+  );
+}
+
+export function SheetDemo() {
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button variant="outline">Edit project</Button>
+      </SheetTrigger>
+      <SheetContent side="right">
+        <SheetHeader>
+          <SheetTitle>Project settings</SheetTitle>
+          <SheetDescription>Update the name and notes for this project.</SheetDescription>
+        </SheetHeader>
+        <SheetBody className="grid content-start gap-4">
+          <Field label="Name">
+            <Input defaultValue="Website redesign" />
+          </Field>
+          <Field label="Notes">
+            <Textarea placeholder="Add a note" />
+          </Field>
+        </SheetBody>
+        <SheetFooter>
+          <SheetClose asChild><Button variant="outline">Done</Button></SheetClose>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
   );
 }
