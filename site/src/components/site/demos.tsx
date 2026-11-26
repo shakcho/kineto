@@ -69,6 +69,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
+import { Field } from "@/components/ui/field";
+import { InputGroup } from "@/components/ui/input-group";
+import { Text, Title } from "@/components/ui/typography";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
@@ -1964,5 +1967,35 @@ export function ChartTooltipDemo() {
         valueFormat={(n) => `$${n}k`}
       />
     </div>
+  );
+}
+
+export function TypographyDemo() {
+  return (
+    <div className="grid gap-2">
+      <Title as="h3" size="lg">Project settings</Title>
+      <Text tone="muted">Manage your project name and public URL.</Text>
+    </div>
+  );
+}
+
+export function FieldDemo() {
+  return (
+    <Field
+      className="w-full max-w-sm"
+      label="Work email"
+      description="Use the address associated with your workspace."
+      error="Enter a valid email address."
+    >
+      <Input type="email" defaultValue="sam@" />
+    </Field>
+  );
+}
+
+export function InputGroupDemo() {
+  return (
+    <Field className="w-full max-w-sm" label="Project URL">
+      <InputGroup startAdornment="https://" endAdornment=".example.com" placeholder="my-project" />
+    </Field>
   );
 }

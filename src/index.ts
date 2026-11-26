@@ -71,6 +71,7 @@ export * from "./components/ui/drawer";
 export * from "./components/ui/dropdown-menu";
 export * from "./components/ui/empty-state";
 export * from "./components/ui/featured-icon";
+export * from "./components/ui/field";
 export * from "./components/ui/file-uploader";
 export * from "./components/ui/flex";
 export * from "./components/ui/form";
@@ -79,6 +80,7 @@ export * from "./components/ui/gradient-text";
 export * from "./components/ui/grid";
 export * from "./components/ui/hover-card";
 export * from "./components/ui/inline-edit";
+export * from "./components/ui/input-group";
 export * from "./components/ui/input";
 export * from "./components/ui/kbd";
 export * from "./components/ui/label";
@@ -115,6 +117,7 @@ export * from "./components/ui/toast";
 export * from "./components/ui/tooltip";
 export * from "./components/ui/tree-view";
 export * from "./components/ui/truncate";
+export * from "./components/ui/typography";
 export * from "./components/ui/verification-code-input";
 
 // ── marketing blocks ───────────────────────────────────────────────────────
