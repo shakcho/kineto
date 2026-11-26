@@ -16,7 +16,6 @@ import {
   StatGrid,
 } from "@/index";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
 import { z } from "zod";
 import {
   Activity,
@@ -69,9 +68,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
-import { Field } from "@/components/ui/field";
+import { Field, FieldGroup, FieldLegend, FieldSet } from "@/components/ui/field";
 import { Combobox, MultiCombobox } from "@/components/ui/combobox";
-import { InputGroup } from "@/components/ui/input-group";
+import { InputGroup, InputGroupTextarea } from "@/components/ui/input-group";
+import { Toggle } from "@/components/ui/toggle";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Text, Title } from "@/components/ui/typography";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
@@ -198,6 +199,8 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
+  useForm,
+  useWatch,
 } from "@/components/ui/form";
 import {
   HoverCard,
@@ -1286,9 +1289,12 @@ export function FormDemo() {
     defaultValues: { username: "", email: "" },
   });
 
+  const username = useWatch({ control: form.control, name: "username" });
+
   return (
     <Form {...form}>
       <form
+        noValidate
         onSubmit={form.handleSubmit(() => undefined)}
         className="mx-auto w-full max-w-sm space-y-4"
       >
@@ -1319,9 +1325,11 @@ export function FormDemo() {
             </FormItem>
           )}
         />
+        {username && <p className="text-sm text-muted-foreground">Public name: {username}</p>}
         <Button type="submit" className="w-full">
           Save
         </Button>
+        {form.formState.isSubmitSuccessful && <p role="status" className="text-sm text-success">Form validated.</p>}
       </form>
     </Form>
   );
@@ -1982,22 +1990,48 @@ export function TypographyDemo() {
 
 export function FieldDemo() {
   return (
-    <Field
-      className="w-full max-w-sm"
-      label="Work email"
-      description="Use the address associated with your workspace."
-      error="Enter a valid email address."
-    >
-      <Input type="email" defaultValue="sam@" />
-    </Field>
+    <FieldSet className="w-full max-w-sm">
+      <FieldLegend>Account details</FieldLegend>
+      <FieldGroup>
+        <Field
+          label="Work email"
+          description="Use the address associated with your workspace."
+          error="Enter a valid email address."
+        >
+          <Input type="email" defaultValue="sam@" />
+        </Field>
+        <Field label="Display name">
+          <Input autoComplete="name" />
+        </Field>
+      </FieldGroup>
+    </FieldSet>
   );
 }
 
 export function InputGroupDemo() {
   return (
-    <Field className="w-full max-w-sm" label="Project URL">
-      <InputGroup startAdornment="https://" endAdornment=".example.com" placeholder="my-project" />
-    </Field>
+    <FieldGroup className="w-full max-w-sm">
+      <Field label="Project URL">
+        <InputGroup startAdornment="https://" endAdornment=".example.com" placeholder="my-project" />
+      </Field>
+      <Field label="Project notes">
+        <InputGroupTextarea footer="Visible to your workspace" placeholder="Add a note" />
+      </Field>
+    </FieldGroup>
+  );
+}
+
+export function ToggleDemo() {
+  return <Toggle variant="outline" aria-label="Pin results">Pin results</Toggle>;
+}
+
+export function ToggleGroupDemo() {
+  return (
+    <ToggleGroup type="multiple" defaultValue={["grid"]} aria-label="Visible layouts">
+      <ToggleGroupItem value="grid" variant="outline">Grid</ToggleGroupItem>
+      <ToggleGroupItem value="list" variant="outline">List</ToggleGroupItem>
+      <ToggleGroupItem value="table" variant="outline">Table</ToggleGroupItem>
+    </ToggleGroup>
   );
 }
 

@@ -24,14 +24,50 @@ export function Field({ label, description, error, children, className, ...props
 
   return (
     <div className={cn("grid gap-2", className)} {...props}>
-      <label htmlFor={controlId} className="text-sm font-medium text-foreground">{label}</label>
+      <FieldLabel htmlFor={controlId}>{label}</FieldLabel>
       {React.cloneElement(children, {
         id: controlId,
         "aria-describedby": describedBy || undefined,
         "aria-invalid": errorId ? true : children.props["aria-invalid"],
       })}
-      {descriptionId && <p id={descriptionId} className="text-sm text-muted-foreground">{description}</p>}
-      {errorId && <p id={errorId} className="text-sm text-destructive">{error}</p>}
+      {descriptionId && <FieldDescription id={descriptionId}>{description}</FieldDescription>}
+      {errorId && <FieldError id={errorId}>{error}</FieldError>}
     </div>
   );
+}
+
+export function FieldSet({ className, ...props }: React.FieldsetHTMLAttributes<HTMLFieldSetElement>) {
+  return <fieldset className={cn("min-w-0 space-y-4", className)} {...props} />;
+}
+
+export function FieldLegend({ className, ...props }: React.HTMLAttributes<HTMLLegendElement>) {
+  return <legend className={cn("mb-3 font-medium text-foreground", className)} {...props} />;
+}
+
+export function FieldGroup({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("grid gap-4", className)} {...props} />;
+}
+
+export function FieldDescription({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("text-sm text-muted-foreground", className)} {...props} />;
+}
+
+export function FieldError({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("text-sm text-destructive", className)} {...props} />;
+}
+
+export function FieldLabel({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
+  return <label className={cn("text-sm font-medium text-foreground", className)} {...props} />;
+}
+
+export function FieldContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("grid min-w-0 gap-1", className)} {...props} />;
+}
+
+export function FieldTitle({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("text-sm font-medium text-foreground", className)} {...props} />;
+}
+
+export function FieldSeparator({ className, ...props }: React.HTMLAttributes<HTMLHRElement>) {
+  return <hr className={cn("border-border", className)} {...props} />;
 }
