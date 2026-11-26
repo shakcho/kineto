@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 
@@ -10,15 +9,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { HeroPanel } from "@/components/site/home/hero-panel";
 
 export function HomeHero() {
-  const [origin, setOrigin] = React.useState(
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? ""
-  );
-
-  React.useEffect(() => {
-    if (!origin && typeof window !== "undefined") setOrigin(window.location.origin);
-  }, [origin]);
-
-  const installCmd = `npx shadcn@latest add ${origin || "https://kineto.dev"}/r/button.json`;
+  const installCmd = "npm install kineto";
 
   return (
     <section className="relative overflow-hidden border-b border-border py-16 sm:py-24 lg:py-28">
@@ -76,7 +67,7 @@ export function HomeHero() {
             >
               <span className="select-none font-mono text-xs text-muted-foreground">$</span>
               <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-1 font-mono text-xs text-foreground [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                npx shadcn@latest add …/r/button.json
+                {installCmd}
               </code>
               <CopyButton value={installCmd} className="shrink-0" />
             </motion.div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
+import { CodeBlock } from "@/components/site/code-block";
 import { categories, entriesByCategory } from "@/lib/registry";
 
 export const metadata: Metadata = {
@@ -24,6 +25,30 @@ export default function DocsIndexPage() {
           preview, the props, and a one-click copy of the exact file that ships.
         </p>
       </div>
+
+      <section id="design-tokens" className="mt-12 max-w-2xl scroll-mt-24 space-y-4">
+        <h2 className="font-display text-2xl font-semibold tracking-tight">Design tokens</h2>
+        <p className="text-muted-foreground">
+          Set up the Kineto theme in your Tailwind CSS entry file. Adjust the paths relative to that file.
+        </p>
+        <CodeBlock
+          language="css"
+          code={`@import "tailwindcss";
+@import "../node_modules/kineto/theme.css";
+@source "../node_modules/kineto/dist";`}
+        />
+        <p className="text-muted-foreground">
+          Use a CSS variable or import the corresponding JavaScript token for inline styles and charts.
+          Both follow light mode, dark mode, and overrides on a parent element.
+        </p>
+        <CodeBlock language="css" code={`.docs-link { color: hsl(var(--link)); }`} />
+        <CodeBlock
+          language="tsx"
+          code={`import { tokens } from "kineto/tokens";
+
+<a href="/docs" style={{ color: tokens.color.link }}>Read the docs</a>`}
+        />
+      </section>
 
       <div className="mt-14 space-y-14">
         {categories.map((category) => (

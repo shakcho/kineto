@@ -10,6 +10,7 @@
 
 // ── helpers ────────────────────────────────────────────────────────────────
 export { cn } from "./lib/cn";
+export { tokens } from "./lib/tokens";
 export { useReducedMotion } from "./lib/use-reduced-motion";
 export {
   gapClass,
