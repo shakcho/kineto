@@ -33,21 +33,7 @@ jobs:
 
       - run: pnpm build:lib
 
-      - name: Verify package contents
-        run: |
-          set -e
-          for f in dist/index.js dist/index.d.ts theme.css base.css; do
-            test -s "$f" || { echo "::error::missing or empty: $f"; exit 1; }
-          done
-          npm pack --dry-run
-          node -e "
-            const { execSync } = require('child_process');
-            const files = JSON.parse(execSync('npm pack --dry-run --json'))[0].files.map(f => f.path);
-            const required = ['dist/index.js', 'dist/index.d.ts', 'theme.css', 'base.css', 'README.md', 'LICENSE'];
-            const missing = required.filter(r => !files.includes(r));
-            if (missing.length) { console.error('::error::tarball missing ' + missing.join(', ')); process.exit(1); }
-            console.log('tarball ok — ' + files.length + ' files');
-          "
+      - run: node scripts/check-package.mjs
 
       - name: Preview release
         if: github.event_name == 'workflow_dispatch'
