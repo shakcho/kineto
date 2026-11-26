@@ -41,6 +41,7 @@ const perComponentEntries: Record<string, string> = {
   ...(await entriesFromDir("src/components/application")),
   ...(await entriesFromDir("src/components/charts")),
   cn: "src/lib/cn.ts",
+  tokens: "src/lib/tokens.ts",
   gap: "src/lib/gap.ts",
   "format-time": "src/lib/format-time.ts",
   "motion-presets": "src/lib/motion-presets.ts",

@@ -165,6 +165,23 @@ the shadcn base tokens it adds **status** colors (`--success`, `--warning`), a 5
 components stay on-theme in both modes, and a **gradient** layer (see below). Use the `brand`
 Button/Badge variants for orange CTAs.
 
+### Tokens in JavaScript
+
+Import `tokens` from `kineto/tokens` for inline styles, SVG, and chart props. Keep
+`kineto/theme.css` imported so the references pick up the CSS variables in scope.
+
+```tsx
+import { tokens } from "kineto/tokens";
+
+<a href="/docs" style={{ color: tokens.color.link }}>
+  Read the docs
+</a>
+```
+
+The equivalent CSS value is `hsl(var(--link))`. The color tokens return CSS
+expressions that follow light mode, dark mode, and local overrides. The token
+object also exposes the base radius and gradient angle.
+
 ### Gradients
 
 Gradients are part of the token system, not one-off `linear-gradient(...)` calls sprinkled through

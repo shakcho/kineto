@@ -55,6 +55,10 @@
   --warning: 36 95% 46%;
   --warning-foreground: 24 30% 12%;
 
+  --info: 214 72% 37%;
+  --info-foreground: 0 0% 100%;
+  --link: 211 83% 35%;
+
   --border: 32 16% 87%;
   --input: 32 16% 85%;
   --ring: 22 92% 52%;
@@ -124,6 +128,10 @@
   --warning: 38 95% 58%;
   --warning-foreground: 36 90% 8%;
 
+  --info: 210 92% 68%;
+  --info-foreground: 216 60% 9%;
+  --link: 211 95% 75%;
+
   --border: 28 10% 20%;
   --input: 28 10% 22%;
   --ring: 22 95% 57%;
@@ -174,6 +182,10 @@
 
   --color-warning: hsl(var(--warning));
   --color-warning-foreground: hsl(var(--warning-foreground));
+
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+  --color-link: hsl(var(--link));
 
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
