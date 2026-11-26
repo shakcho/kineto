@@ -58,6 +58,7 @@ export * from "./components/ui/checkbox";
 export * from "./components/ui/code-block";
 export * from "./components/ui/collapsible";
 export * from "./components/ui/color-picker";
+export * from "./components/ui/combobox";
 export * from "./components/ui/command";
 export * from "./components/ui/confetti";
 export * from "./components/ui/container";

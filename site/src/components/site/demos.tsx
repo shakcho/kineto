@@ -70,6 +70,7 @@ import {
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/ui/field";
+import { Combobox, MultiCombobox } from "@/components/ui/combobox";
 import { InputGroup } from "@/components/ui/input-group";
 import { Text, Title } from "@/components/ui/typography";
 import { Label } from "@/components/ui/label";
@@ -1997,5 +1998,33 @@ export function InputGroupDemo() {
     <Field className="w-full max-w-sm" label="Project URL">
       <InputGroup startAdornment="https://" endAdornment=".example.com" placeholder="my-project" />
     </Field>
+  );
+}
+
+const frameworkOptions = [
+  { value: "react", label: "React", keywords: ["jsx"] },
+  { value: "vue", label: "Vue" },
+  { value: "svelte", label: "Svelte" },
+  { value: "solid", label: "Solid", disabled: true },
+];
+
+export function ComboboxDemo() {
+  const [framework, setFramework] = React.useState<string | null>(null);
+  const [integrations, setIntegrations] = React.useState<string[]>(["react"]);
+
+  return (
+    <div className="grid w-full max-w-sm gap-5">
+      <Field label="Framework">
+        <Combobox options={frameworkOptions} value={framework} onValueChange={setFramework} />
+      </Field>
+      <Field label="Integrations">
+        <MultiCombobox
+          options={frameworkOptions}
+          value={integrations}
+          onValueChange={setIntegrations}
+          placeholder="Select integrations"
+        />
+      </Field>
+    </div>
   );
 }
