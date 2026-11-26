@@ -7,7 +7,7 @@ import { exportNames } from "@/lib/registry-build";
 import { highlightCode } from "@/lib/highlight";
 import { ComponentPreview } from "@/components/site/component-preview";
 import { PropTable } from "@/components/site/prop-table";
-import { InstallTabs } from "@/components/site/install-tabs";
+import { ComponentInstall } from "@/components/site/component-install";
 import { PreviewPlaygroundTabs } from "@/components/site/preview-playground-tabs";
 import { hasPlayground } from "@/lib/playground";
 
@@ -71,7 +71,7 @@ export default async function ComponentDocPage({
         <h2 className="mb-4 font-display text-xl font-semibold tracking-tight">
           Install
         </h2>
-        <InstallTabs slug={entry.slug} exportNames={exports} />
+        <ComponentInstall slug={entry.slug} exportNames={exports} />
       </section>
 
       <section className="mt-12">

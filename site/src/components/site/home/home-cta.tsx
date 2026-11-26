@@ -32,7 +32,7 @@ export function HomeCta() {
               variants={fadeUp}
               className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground"
             >
-              Add one component with the shadcn CLI or install the full base as a package.
+              Install Kineto from npm and import the components you need.
               Use the defaults, then tune the tokens, motion, and source as your system grows.
             </motion.p>
           </div>
