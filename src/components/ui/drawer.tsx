@@ -57,9 +57,16 @@ Drawer.displayName = "Drawer";
 const DrawerTrigger = DialogPrimitive.Trigger;
 const DrawerClose = DialogPrimitive.Close;
 
+const drawerSides = {
+  right: { className: "inset-y-0 right-0 w-full max-w-md border-l", offset: { x: "100%" } },
+  left: { className: "inset-y-0 left-0 w-full max-w-md border-r", offset: { x: "-100%" } },
+  top: { className: "inset-x-0 top-0 max-h-dvh border-b", offset: { y: "-100%" } },
+  bottom: { className: "inset-x-0 bottom-0 max-h-dvh border-t", offset: { y: "100%" } },
+} as const;
+
 export interface DrawerContentProps
   extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
-  side?: "right" | "left";
+  side?: keyof typeof drawerSides;
 }
 
 const DrawerContent = React.forwardRef<
@@ -68,7 +75,7 @@ const DrawerContent = React.forwardRef<
 >(({ className, children, side = "right", ...props }, ref) => {
   const open = React.useContext(DrawerOpenContext);
   const reduced = useReducedMotion();
-  const offscreen = side === "right" ? "100%" : "-100%";
+  const { className: sideClassName, offset } = drawerSides[side];
 
   return (
     <AnimatePresence>
@@ -86,13 +93,13 @@ const DrawerContent = React.forwardRef<
           <DialogPrimitive.Content asChild forceMount ref={ref} {...props}>
             <motion.div
               className={cn(
-                "fixed inset-y-0 z-50 flex w-full max-w-md flex-col gap-4 border-border bg-popover p-6 text-popover-foreground shadow-lift",
-                side === "right" ? "right-0 border-l" : "left-0 border-r",
+                "fixed z-50 flex flex-col gap-4 border-border bg-popover p-6 text-popover-foreground shadow-lift",
+                sideClassName,
                 className
               )}
-              initial={{ x: offscreen }}
-              animate={{ x: 0 }}
-              exit={{ x: offscreen }}
+              initial={reduced ? false : offset}
+              animate={{ x: 0, y: 0 }}
+              exit={reduced ? undefined : offset}
               transition={reduced ? { duration: 0 } : spring.soft}
             >
               {children}
