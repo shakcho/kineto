@@ -68,6 +68,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, TableScroll } from "@/components/ui/table";
+import { Toolbar, ToolbarButton, ToolbarLink, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "@/components/ui/toolbar";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -2138,5 +2140,140 @@ export function SheetDemo() {
         </SheetFooter>
       </SheetContent>
     </Sheet>
+  );
+}
+
+export function ToolbarDemo() {
+  return (
+    <Toolbar aria-label="Display options">
+      <ToolbarToggleGroup type="multiple" aria-label="Formatting">
+        <ToolbarToggleItem value="bold">Bold</ToolbarToggleItem>
+        <ToolbarToggleItem value="italic">Italic</ToolbarToggleItem>
+      </ToolbarToggleGroup>
+      <ToolbarSeparator />
+      <ToolbarLink href="/docs/toggle-group">Toggle group docs</ToolbarLink>
+    </Toolbar>
+  );
+}
+
+const projectRecords = [
+  { id: "website", name: "Website redesign", owner: "Maya" },
+  { id: "billing", name: "Billing migration", owner: "Jonas" },
+  { id: "reporting", name: "Reporting dashboard", owner: "Sam" },
+];
+
+export function TableDemo() {
+  const [query, setQuery] = React.useState("");
+  const [sort, setSort] = React.useState("");
+  const [archivedIds, setArchivedIds] = React.useState<string[]>([]);
+  const doneRef = React.useRef<HTMLButtonElement>(null);
+  const search = query.trim().toLowerCase();
+  const visibleProjects = projectRecords.filter(({ name, owner }) =>
+    `${name} ${owner}`.toLowerCase().includes(search),
+  );
+  if (sort === "name") {
+    visibleProjects.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  return (
+    <div className="grid w-full max-w-2xl gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <Input
+          aria-label="Search projects"
+          className="max-w-xs"
+          type="search"
+          placeholder="Search projects"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <Toolbar aria-label="Project table actions">
+          <ToolbarButton onClick={() => setQuery("")}>Clear search</ToolbarButton>
+          <ToolbarSeparator />
+          <ToolbarToggleGroup type="single" value={sort} onValueChange={setSort} aria-label="Sort projects">
+            <ToolbarToggleItem value="name">Sort by name</ToolbarToggleItem>
+          </ToolbarToggleGroup>
+        </Toolbar>
+      </div>
+      <TableScroll className="rounded-xl border border-border">
+        <Table>
+          <TableCaption className="sr-only">Workspace projects</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead scope="col" aria-sort={sort === "name" ? "ascending" : undefined}>Name</TableHead>
+              <TableHead scope="col">Owner</TableHead>
+              <TableHead scope="col">Status</TableHead>
+              <TableHead scope="col">Details</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {visibleProjects.map(({ id, name, owner }) => {
+              const archived = archivedIds.includes(id);
+              return (
+                <TableRow key={id}>
+                  <TableHead scope="row" className="text-foreground">{name}</TableHead>
+                  <TableCell>{owner}</TableCell>
+                  <TableCell>{archived ? "Archived" : "Active"}</TableCell>
+                  <TableCell>
+                    <Sheet>
+                      <SheetTrigger asChild>
+                        <Button variant="ghost" size="sm" aria-label={`Open ${name}`}>Open</Button>
+                      </SheetTrigger>
+                      <SheetContent>
+                        <SheetHeader>
+                          <SheetTitle>{name}</SheetTitle>
+                          <SheetDescription>Project owned by {owner}.</SheetDescription>
+                        </SheetHeader>
+                        <SheetBody>
+                          <p role="status" className="text-sm">Status: {archived ? "Archived" : "Active"}</p>
+                        </SheetBody>
+                        <SheetFooter>
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button variant="destructive" disabled={archived}>Archive project</Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent
+                              onCloseAutoFocus={(event) => {
+                                if (archived && doneRef.current) {
+                                  event.preventDefault();
+                                  doneRef.current.focus();
+                                }
+                              }}
+                            >
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Archive {name}?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  The project’s status will change to Archived.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction
+                                  variant="destructive"
+                                  onClick={() => setArchivedIds((current) => [...current, id])}
+                                >
+                                  Archive
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
+                          <SheetClose asChild><Button ref={doneRef} variant="outline">Done</Button></SheetClose>
+                        </SheetFooter>
+                      </SheetContent>
+                    </Sheet>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+            {visibleProjects.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={4} className="text-center text-muted-foreground">
+                  No projects match your search.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </TableScroll>
+    </div>
   );
 }

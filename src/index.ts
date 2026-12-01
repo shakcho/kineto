@@ -119,6 +119,8 @@ export * from "./components/ui/theme-switcher";
 export * from "./components/ui/toast";
 export * from "./components/ui/toggle";
 export * from "./components/ui/toggle-group";
+export * from "./components/ui/table";
+export * from "./components/ui/toolbar";
 export * from "./components/ui/tooltip";
 export * from "./components/ui/tree-view";
 export * from "./components/ui/truncate";
