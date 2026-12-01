@@ -169,6 +169,7 @@ import { VerificationCodeInput } from "@/components/ui/verification-code-input";
 import { SocialButton } from "@/components/ui/social-button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ColorPicker } from "@/components/ui/color-picker";
+import { FileType, getFileType } from "@/components/ui/file-type";
 import { FileUploader } from "@/components/ui/file-uploader";
 import { TreeView } from "@/components/ui/tree-view";
 import {
@@ -2275,5 +2276,19 @@ export function TableDemo() {
         </Table>
       </TableScroll>
     </div>
+  );
+}
+
+export function FileTypeDemo() {
+  const files = ["Project brief.pdf", "Revenue.xlsx", "Homepage.webp", "Archive.zip", "Dockerfile"];
+  return (
+    <ul className="grid w-full max-w-sm divide-y divide-border">
+      {files.map((file) => (
+        <li key={file} className="flex items-center gap-3 py-2">
+          <FileType type={getFileType(file)} aria-hidden />
+          <span className="min-w-0 truncate text-sm">{file}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

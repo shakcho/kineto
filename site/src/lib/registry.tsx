@@ -1104,6 +1104,22 @@ export const registry: RegistryEntry[] = [
     ],
   },
   {
+    slug: "file-type",
+    title: "File Type",
+    category: "Data Display",
+    description: "A compact file icon with a format label. Use getFileType to read the format from a filename, path, URL, or common MIME type.",
+    sourcePath: "src/components/ui/file-type.tsx",
+    motionNote: "Static",
+    demo: demos.FileTypeDemo,
+    props: [
+      { name: "type", type: "string", description: "An extension or category. Unknown extensions use a neutral file icon." },
+      { name: "label", type: "string", description: "Overrides the visible extension label." },
+      { name: "size", type: '"mini" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "Icon size." },
+      { name: "variant", type: '"outline" | "light" | "solid" | "mono"', default: '"light"', description: "Surface treatment." },
+      { name: "glyph", type: "boolean", default: "false", description: "Shows the icon without its label." },
+    ],
+  },
+  {
     slug: "file-uploader",
     title: "File Uploader",
     category: "Application",
