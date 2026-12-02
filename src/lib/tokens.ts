@@ -41,6 +41,49 @@ export const tokens = {
     gradientFrom: "hsl(var(--gradient-from, var(--brand)))",
     gradientTo: "hsl(var(--gradient-to, var(--chart-3)))",
   },
-  radius: { base: "var(--radius)" },
+  radius: {
+    base: "var(--radius)",
+    sm: "calc(var(--radius) - 4px)",
+    md: "calc(var(--radius) - 2px)",
+    lg: "var(--radius)",
+    xl: "calc(var(--radius) + 4px)",
+    "2xl": "calc(var(--radius) + 12px)",
+  },
+  typography: {
+    fontFamily: {
+      body: "var(--font-body, ui-sans-serif), system-ui, sans-serif",
+      display: 'var(--font-heading, ui-serif), Georgia, "Times New Roman", serif',
+      mono: 'var(--font-code, ui-monospace), "SFMono-Regular", monospace',
+    },
+    fontSize: {
+      sm: "var(--kineto-text-sm)",
+      base: "var(--kineto-text-base)",
+      lg: "var(--kineto-text-lg)",
+    },
+  },
+  spacing: {
+    unit: "var(--kineto-space-unit)",
+    xs: "var(--kineto-space-xs)",
+    sm: "var(--kineto-space-sm)",
+    md: "var(--kineto-space-md)",
+    lg: "var(--kineto-space-lg)",
+    xl: "var(--kineto-space-xl)",
+    "2xl": "var(--kineto-space-2xl)",
+  },
+  shadow: {
+    xs: "0 1px 2px hsl(var(--shadow-color) / 0.06)",
+    soft: "0 1px 2px hsl(var(--shadow-color) / 0.06), 0 2px 8px -2px hsl(var(--shadow-color) / 0.1)",
+    lift: "0 4px 12px -2px hsl(var(--shadow-color) / 0.12), 0 24px 48px -16px hsl(var(--shadow-color) / 0.28)",
+  },
+  motion: {
+    easing: {
+      out: "var(--kineto-ease-out)",
+      inOut: "var(--kineto-ease-in-out)",
+    },
+    duration: {
+      quick: "var(--kineto-duration-quick)",
+      smooth: "var(--kineto-duration-smooth)",
+    },
+  },
   gradient: { angle: "var(--gradient-angle)" },
 } as const;

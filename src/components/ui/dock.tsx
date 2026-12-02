@@ -44,7 +44,7 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
         onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}
         className={cn(
           "mx-auto flex h-16 items-end gap-3 rounded-2xl border border-border bg-card/70 px-3 pb-3 shadow-lift backdrop-blur-xl",
-          className
+          className,
         )}
         {...props}
       >
@@ -53,14 +53,14 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
         </DockContext.Provider>
       </motion.div>
     );
-  }
+  },
 );
 Dock.displayName = "Dock";
 
-export interface DockItemProps extends HTMLMotionProps<"div"> {}
+export type DockItemProps = HTMLMotionProps<"div">;
 
 const DockItem = React.forwardRef<HTMLDivElement, DockItemProps>(
-  ({ className, children, ...props }, ref) => {
+  ({ className, children, ...props }, _ref) => {
     const ctx = React.useContext(DockContext);
     const innerRef = React.useRef<HTMLDivElement>(null);
     // Fallback motion value so the hook order is stable even if used outside a Dock.
@@ -75,7 +75,11 @@ const DockItem = React.forwardRef<HTMLDivElement, DockItemProps>(
       return val - bounds.x - bounds.width / 2;
     });
 
-    const sizeTarget = useTransform(distance, [-range, 0, range], [baseSize, magnifiedSize, baseSize]);
+    const sizeTarget = useTransform(
+      distance,
+      [-range, 0, range],
+      [baseSize, magnifiedSize, baseSize],
+    );
     const size = useSpring(sizeTarget, { mass: 0.1, stiffness: 170, damping: 12 });
 
     return (
@@ -84,14 +88,14 @@ const DockItem = React.forwardRef<HTMLDivElement, DockItemProps>(
         style={{ width: size, height: size }}
         className={cn(
           "flex aspect-square items-center justify-center rounded-xl bg-muted text-foreground [&_svg]:size-1/2",
-          className
+          className,
         )}
         {...props}
       >
         {children}
       </motion.div>
     );
-  }
+  },
 );
 DockItem.displayName = "DockItem";
 

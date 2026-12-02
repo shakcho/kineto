@@ -29,7 +29,9 @@ function applyTheme(theme: Theme) {
 }
 
 function prefersReducedMotion() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 }
 
 export function useTheme() {
@@ -38,7 +40,8 @@ export function useTheme() {
 
   React.useEffect(() => {
     setMounted(true);
-    const stored = (typeof localStorage !== "undefined" && localStorage.getItem(STORAGE_KEY)) as Theme | null;
+    const stored = (typeof localStorage !== "undefined" &&
+      localStorage.getItem(STORAGE_KEY)) as Theme | null;
     if (stored === "light" || stored === "dark" || stored === "system") setThemeState(stored);
   }, []);
 
@@ -76,7 +79,7 @@ export function useTheme() {
           const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
           document.documentElement.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-            { duration: 450, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
+            { duration: 450, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" },
           );
         })
         .catch(() => {
@@ -96,7 +99,7 @@ const OPTIONS: { value: Theme; icon: typeof Sun; label: string }[] = [
   { value: "dark", icon: Moon, label: "Dark" },
 ];
 
-export interface ThemeSwitcherProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type ThemeSwitcherProps = React.HTMLAttributes<HTMLDivElement>;
 
 const ThemeSwitcher = React.forwardRef<HTMLDivElement, ThemeSwitcherProps>(
   ({ className, ...props }, ref) => {
@@ -108,7 +111,10 @@ const ThemeSwitcher = React.forwardRef<HTMLDivElement, ThemeSwitcherProps>(
         ref={ref}
         role="radiogroup"
         aria-label="Color theme"
-        className={cn("inline-flex items-center gap-1 rounded-full border border-border bg-card p-1", className)}
+        className={cn(
+          "inline-flex items-center gap-1 rounded-full border border-border bg-card p-1",
+          className,
+        )}
         {...props}
       >
         {OPTIONS.map((opt) => {
@@ -125,7 +131,7 @@ const ThemeSwitcher = React.forwardRef<HTMLDivElement, ThemeSwitcherProps>(
               onClick={(e) => setTheme(opt.value, { x: e.clientX, y: e.clientY })}
               className={cn(
                 "relative inline-flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground",
-                active && "text-foreground"
+                active && "text-foreground",
               )}
             >
               {active ? (
@@ -141,7 +147,7 @@ const ThemeSwitcher = React.forwardRef<HTMLDivElement, ThemeSwitcherProps>(
         })}
       </div>
     );
-  }
+  },
 );
 ThemeSwitcher.displayName = "ThemeSwitcher";
 
