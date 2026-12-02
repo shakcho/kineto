@@ -74,6 +74,7 @@ export * from "./components/ui/dropdown-menu";
 export * from "./components/ui/empty-state";
 export * from "./components/ui/featured-icon";
 export * from "./components/ui/field";
+export * from "./components/ui/file-type";
 export * from "./components/ui/file-uploader";
 export * from "./components/ui/flex";
 export * from "./components/ui/form";
