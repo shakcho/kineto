@@ -64,7 +64,8 @@
   "scripts": {
     "dev": "pnpm --filter kineto-site dev",
     "site:build": "pnpm --filter kineto-site build",
-    "lint": "eslint src site/src tsup.config.ts --max-warnings 0",
+    "lint": "eslint src site/src tests/browser playwright.config.ts tsup.config.ts --max-warnings 0",
+    "test:browser": "playwright test",
     "format": "prettier --write",
     "format:check": "node scripts/check-format.mjs",
     "typecheck:lib": "tsc -p tsconfig.lib.json",
@@ -126,6 +127,7 @@
   "devDependencies": {
     "@eslint/js": "9.39.1",
     "@next/eslint-plugin-next": "14.2.35",
+    "@playwright/test": "1.57.0",
     "@types/node": "^20.16.11",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.0",
