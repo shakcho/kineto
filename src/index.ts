@@ -12,12 +12,7 @@
 export { cn } from "./lib/cn";
 export { tokens } from "./lib/tokens";
 export { useReducedMotion } from "./lib/use-reduced-motion";
-export {
-  gapClass,
-  spacerXClass,
-  spacerYClass,
-  type Gap,
-} from "./lib/gap";
+export { gapClass, spacerXClass, spacerYClass, type Gap } from "./lib/gap";
 export {
   formatRelativeTime,
   formatAbsoluteTime,
@@ -91,6 +86,7 @@ export * from "./components/ui/masonry";
 export * from "./components/ui/menubar";
 export * from "./components/ui/navigation-menu";
 export * from "./components/ui/notification-center";
+export * from "./components/ui/onboarding-splash";
 export * from "./components/ui/page-header";
 export * from "./components/ui/pagination";
 export * from "./components/ui/popover";
@@ -141,5 +137,3 @@ export * from "./components/charts/donut-chart";
 export * from "./components/charts/line-chart";
 export * from "./components/application/sidebar";
 export * from "./components/application/stat-card";
-
-

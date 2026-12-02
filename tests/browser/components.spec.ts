@@ -127,3 +127,39 @@ test("Table search and toolbar lead to an archive confirmation", async ({ page }
   await expect(open).toBeFocused();
   await expect(table.getByRole("row", { name: /Billing migration/ })).toContainText("Archived");
 });
+
+test("Onboarding splash offers start and skip actions", async ({ page }) => {
+  await page.goto("/docs/onboarding-splash");
+  const splash = page.getByRole("region", { name: "Welcome to your workspace" });
+  await expect(splash.getByRole("heading", { level: 3 })).toHaveText("Welcome to your workspace");
+  await expect(splash).toHaveAccessibleDescription(
+    "Set up a space for your projects and invite your team when you’re ready.",
+  );
+
+  await splash.getByRole("button", { name: "Get started" }).click();
+  await expect(page.getByRole("status")).toHaveText("Workspace setup started.");
+  await page.getByRole("button", { name: "Reset preview" }).click();
+
+  await splash.getByRole("button", { name: "Skip for now" }).click();
+  await expect(page.getByRole("status")).toHaveText("Opened the workspace.");
+});
+
+test("Onboarding flow moves between screens and completes", async ({ page }) => {
+  await page.goto("/docs/onboarding-splash");
+  await page.getByRole("button", { name: "Multiple screens" }).click();
+
+  const first = page.getByRole("region", { name: "See your work in one place" });
+  const last = page.getByRole("region", { name: "Bring your team along" });
+  await expect(first.getByText("Step 1 of 2")).toBeVisible();
+  await first.getByRole("button", { name: "Next" }).click();
+  await expect(last.getByText("Step 2 of 2")).toBeVisible();
+  await last.getByRole("button", { name: "Back" }).click();
+  await expect(first.getByText("Step 1 of 2")).toBeVisible();
+  await first.getByRole("button", { name: "Next" }).click();
+  await last.getByRole("button", { name: "Open workspace" }).click();
+  await expect(page.getByRole("status")).toHaveText("Opened the workspace.");
+
+  await page.getByRole("button", { name: "Reset preview" }).click();
+  await first.getByRole("button", { name: "Skip", exact: true }).click();
+  await expect(page.getByRole("status")).toHaveText("Opened the workspace.");
+});
