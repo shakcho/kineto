@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { cn } from "@/lib/cn";
 import { getEntry, type PropDef } from "@/lib/registry";
 import {
   controlsFromProps,
   playgroundConfigs,
   type Control,
   type PlaygroundControl,
+  type PlaygroundConfig,
 } from "@/lib/playground";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -22,10 +22,7 @@ import {
 } from "@/components/ui/select";
 
 /** Resolve the control for one PlaygroundControl: explicit, else derived from the prop table. */
-function resolveControl(
-  pc: PlaygroundControl,
-  derived: Map<string, Control>,
-): Control | undefined {
+function resolveControl(pc: PlaygroundControl, derived: Map<string, Control>): Control | undefined {
   return pc.control ?? derived.get(pc.prop);
 }
 
@@ -53,15 +50,24 @@ export function Playground({ slug }: { slug: string }) {
   const config = playgroundConfigs[slug];
   const entry = getEntry(slug);
   if (!config || !entry) return null;
+  return <PlaygroundControls key={slug} config={config} entry={entry} />;
+}
 
+function PlaygroundControls({
+  config,
+  entry,
+}: {
+  config: PlaygroundConfig;
+  entry: NonNullable<ReturnType<typeof getEntry>>;
+}) {
   const { component: Component, defaultProps = {}, frame } = config;
   const propByName = new Map(entry.props.map((p) => [p.name, p]));
 
   // Build the ordered control list: auto-derived from the prop table (minus excludes), then
   // explicit/extra controls merged over by prop name (override existing, append new).
-  const derivedList = (config.deriveControls === false ? [] : controlsFromProps(entry.props)).filter(
-    (c) => !config.exclude?.includes(c.prop),
-  );
+  const derivedList = (
+    config.deriveControls === false ? [] : controlsFromProps(entry.props)
+  ).filter((c) => !config.exclude?.includes(c.prop));
   const derivedMap = new Map(derivedList.map((c) => [c.prop, c.control!] as const));
 
   const controls: { prop: string; label: string; control: Control }[] = [];
@@ -81,7 +87,7 @@ export function Playground({ slug }: { slug: string }) {
 
   // Seed state: every control's initial value, plus any fixed defaultProps that aren't controls
   // (e.g. an `icon` component, `provider`, `rows`).
-  const initialState = React.useMemo(() => {
+  const [state, setState] = React.useState<Record<string, unknown>>(() => {
     const state: Record<string, unknown> = {};
     for (const c of controls) {
       state[c.prop] = initialValue(c.control, propByName.get(c.prop), defaultProps[c.prop]);
@@ -90,15 +96,9 @@ export function Playground({ slug }: { slug: string }) {
       if (!seen.has(k)) state[k] = v;
     }
     return state;
-    // Controls/config are static per slug; recompute only when the slug changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slug]);
+  });
 
-  const [state, setState] = React.useState<Record<string, unknown>>(initialState);
-  React.useEffect(() => setState(initialState), [initialState]);
-
-  const set = (prop: string, value: unknown) =>
-    setState((s) => ({ ...s, [prop]: value }));
+  const set = (prop: string, value: unknown) => setState((s) => ({ ...s, [prop]: value }));
 
   // `children` is rendered as children, not spread as a prop.
   const { children, ...spreadProps } = state;
@@ -111,11 +111,15 @@ export function Playground({ slug }: { slug: string }) {
       </div>
 
       <div className="space-y-4 rounded-xl border border-border bg-muted/30 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Props
-        </p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Props</p>
         {controls.map((c) => (
-          <ControlRow key={c.prop} control={c.control} label={c.label} value={state[c.prop]} onChange={(v) => set(c.prop, v)} />
+          <ControlRow
+            key={c.prop}
+            control={c.control}
+            label={c.label}
+            value={state[c.prop]}
+            onChange={(v) => set(c.prop, v)}
+          />
         ))}
       </div>
     </div>

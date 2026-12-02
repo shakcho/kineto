@@ -21,15 +21,16 @@ export default function DocsIndexPage() {
           Copy, paste, animate
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Every component is self-contained source you own. Open one to see a live
-          preview, the props, and a one-click copy of the exact file that ships.
+          Every component is self-contained source you own. Open one to see a live preview, the
+          props, and a one-click copy of the exact file that ships.
         </p>
       </div>
 
       <section id="design-tokens" className="mt-12 max-w-2xl scroll-mt-24 space-y-4">
         <h2 className="font-display text-2xl font-semibold tracking-tight">Design tokens</h2>
         <p className="text-muted-foreground">
-          Set up the Kineto theme in your Tailwind CSS entry file. Adjust the paths relative to that file.
+          Set up the Kineto theme in your Tailwind CSS entry file. Adjust the paths relative to that
+          file.
         </p>
         <CodeBlock
           language="css"
@@ -38,8 +39,8 @@ export default function DocsIndexPage() {
 @source "../node_modules/kineto/dist";`}
         />
         <p className="text-muted-foreground">
-          Use a CSS variable or import the corresponding JavaScript token for inline styles and charts.
-          Both follow light mode, dark mode, and overrides on a parent element.
+          Use a CSS variable or import the corresponding JavaScript token for inline styles and
+          charts. Both follow light mode, dark mode, and overrides on a parent element.
         </p>
         <CodeBlock language="css" code={`.docs-link { color: hsl(var(--link)); }`} />
         <CodeBlock
@@ -48,14 +49,40 @@ export default function DocsIndexPage() {
 
 <a href="/docs" style={{ color: tokens.color.link }}>Read the docs</a>`}
         />
+        <p className="text-muted-foreground">
+          Use the spacing, typography, radius, shadow, and motion groups to style your own UI. CSS
+          transition durations are strings such as 280ms. For React Motion transitions, use the
+          spring and tween presets from <code>kineto/motion-presets</code>.
+        </p>
+        <CodeBlock
+          language="tsx"
+          code={`import { tokens } from "kineto/tokens";
+
+const cardStyle = {
+  padding: tokens.spacing.md,
+  fontSize: tokens.typography.fontSize.base,
+  borderRadius: tokens.radius.lg,
+  boxShadow: tokens.shadow.soft,
+  transitionDuration: tokens.motion.duration.quick,
+};`}
+        />
+        <CodeBlock
+          language="css"
+          code={`.custom-card {
+  padding: var(--kineto-space-md);
+  font-size: var(--kineto-text-base);
+  border-radius: var(--radius);
+  transition-duration: var(--kineto-duration-quick);
+}
+
+/* In Tailwind, use shadow-soft for the same shadow as tokens.shadow.soft. */`}
+        />
       </section>
 
       <div className="mt-14 space-y-14">
         {categories.map((category) => (
           <section key={category}>
-            <h2 className="mb-5 font-display text-2xl font-semibold tracking-tight">
-              {category}
-            </h2>
+            <h2 className="mb-5 font-display text-2xl font-semibold tracking-tight">{category}</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {entriesByCategory(category).map((entry) => (
                 <Link

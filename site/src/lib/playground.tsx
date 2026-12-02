@@ -54,6 +54,8 @@ export interface PlaygroundControl {
 }
 
 export interface PlaygroundConfig {
+  // Registry entries supply different component props at runtime.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   component: ComponentType<any>;
   /** Initial prop values (may include `children`). */
   defaultProps?: Record<string, unknown>;
