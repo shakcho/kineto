@@ -32,12 +32,14 @@ export function HomeCta() {
               variants={fadeUp}
               className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground"
             >
-              Install Kineto from npm and import the components you need.
-              Use the defaults, then tune the tokens, motion, and source as your system grows.
+              Install Kineto, set your theme, and import your first component.
             </motion.p>
           </div>
 
-          <motion.div variants={fadeUp} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+          <motion.div
+            variants={fadeUp}
+            className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end"
+          >
             <Button asChild size="lg" variant="brand">
               <a href="/docs">
                 Browse components
