@@ -9,7 +9,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { HeroPanel } from "@/components/site/home/hero-panel";
 
 export function HomeHero() {
-  const installCmd = "npm install kineto";
+  const installCmd = "npm install kineto motion@^12";
 
   return (
     <section className="relative overflow-hidden border-b border-border py-16 sm:py-24 lg:py-28">
@@ -27,23 +27,23 @@ export function HomeHero() {
               variants={fadeUp}
               className="text-sm font-medium text-brand"
             >
-              A foundation for your React design system
+              React components for Tailwind CSS v4
             </motion.p>
 
             <motion.h1
               variants={fadeUp}
               className="font-display mt-5 max-w-3xl text-balance text-[3.25rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[4.75rem]"
             >
-              Your design system doesn’t need to start from zero.
+              Give your React UI consistent motion.
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
               className="mt-7 max-w-xl text-pretty text-lg leading-8 text-muted-foreground"
             >
-              Built on shadcn/ui, Kineto gives you accessible base components, editable
-              theme tokens, and shared motion presets. Use the defaults as they are, or
-              shape the source into a system that feels like your product.
+              Kineto gives buttons, dialogs, and onboarding screens shared springs and
+              transitions. Set your theme in CSS and compose the components into your own
+              screens.
             </motion.p>
 
             <motion.div
@@ -57,7 +57,7 @@ export function HomeHero() {
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <a href="#why-kineto">See the foundation</a>
+                <a href="#why-kineto">See how it works</a>
               </Button>
             </motion.div>
 
