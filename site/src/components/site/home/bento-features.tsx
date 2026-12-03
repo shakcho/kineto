@@ -46,8 +46,8 @@ export function BentoFeatures() {
             variants={fadeUp}
             className="mt-6 max-w-lg text-pretty text-lg leading-8 text-muted-foreground"
           >
-            Start with a button. The same theme and motion primitives carry through to
-            forms, overlays, and onboarding.
+            Start with a button. The same theme and motion primitives carry through to forms,
+            overlays, and onboarding.
           </motion.p>
         </motion.div>
 

@@ -36,7 +36,10 @@ export function HomeCta() {
             </motion.p>
           </div>
 
-          <motion.div variants={fadeUp} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+          <motion.div
+            variants={fadeUp}
+            className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end"
+          >
             <Button asChild size="lg" variant="brand">
               <a href="/docs">
                 Browse components

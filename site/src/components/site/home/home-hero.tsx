@@ -23,10 +23,7 @@ export function HomeHero() {
             animate="visible"
             className="lg:col-span-6"
           >
-            <motion.p
-              variants={fadeUp}
-              className="text-sm font-medium text-brand"
-            >
+            <motion.p variants={fadeUp} className="text-sm font-medium text-brand">
               React components for Tailwind CSS v4
             </motion.p>
 
@@ -41,15 +38,11 @@ export function HomeHero() {
               variants={fadeUp}
               className="mt-7 max-w-xl text-pretty text-lg leading-8 text-muted-foreground"
             >
-              Kineto gives buttons, dialogs, and onboarding screens shared springs and
-              transitions. Set your theme in CSS and compose the components into your own
-              screens.
+              Kineto gives buttons, dialogs, and onboarding screens shared springs and transitions.
+              Set your theme in CSS and compose the components into your own screens.
             </motion.p>
 
-            <motion.div
-              variants={fadeUp}
-              className="mt-9 flex flex-wrap items-center gap-3"
-            >
+            <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" variant="brand">
                 <a href="/docs">
                   Browse components
