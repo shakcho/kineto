@@ -1,7 +1,9 @@
 import type { ComponentType } from "react";
 
+import { AbstractArtDemo } from "@/components/site/abstract-art-demo";
 import * as demos from "@/components/site/demos";
 import { OnboardingSplashDemo } from "@/components/site/onboarding-splash-demo";
+import { abstractArtVariants } from "@/components/ui/abstract-art/types";
 
 export interface PropDef {
   name: string;
@@ -1629,6 +1631,45 @@ export const registry: RegistryEntry[] = [
         type: "number",
         default: "1",
         description: "Pages shown either side of current.",
+      },
+    ],
+  },
+  {
+    slug: "abstract-art",
+    title: "Abstract Art",
+    category: "Application",
+    description: "Procedural artwork for hero panels, cards, and onboarding visuals.",
+    sourcePath: "src/components/ui/abstract-art.tsx",
+    motionNote: "Optional looping animation that respects reduced motion.",
+    demo: AbstractArtDemo,
+    props: [
+      {
+        name: "variant",
+        type: "AbstractArtVariant",
+        default: '"ribbon"',
+        description: abstractArtVariants.join(", ") + ".",
+      },
+      {
+        name: "animated",
+        type: "boolean",
+        default: "false",
+        description: "Animate the artwork when the viewer allows motion.",
+      },
+      {
+        name: "colors",
+        type: "readonly [string, string]",
+        default: '["#e1a4ff", "#6947f5"]',
+        description: "Canvas-compatible CSS colors for the highlight and base.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Set the artwork’s layout and aspect ratio.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible image label. Omit for decorative artwork.",
       },
     ],
   },
